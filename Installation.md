@@ -1,5 +1,5 @@
-# Important note:
-pathfindR dependencies include the Bioconductor packages: 'pathview' 'AnnotationDbi' 'org.Hs.eg.db'. You may need to install these via:
+# Important note
+pathfindR imports/depends on the following Bioconductor packages: 'pathview' 'AnnotationDbi' 'org.Hs.eg.db'. You may need to install these via:
 ```r
 ## try http:// if https:// URLs are not supported
 source("https://bioconductor.org/biocLite.R")
