@@ -14,11 +14,3 @@ From the command line (development):
 git clone https://github.com/egeulgen/pathfindR.git
 R CMD INSTALL git2r
 ```
-
-Or
-
-```bash
-git clone https://github.com/egeulgen/pathfindR.git
-cd pathfindR
-make install
-```
