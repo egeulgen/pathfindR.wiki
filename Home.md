@@ -3,5 +3,6 @@
 
 ## Pages
 - [Installation](Installation)
-- [Example usage](Example)
+- [Example usage for Active Subnetwork Search and Gene Set Enrichment Analysis](Example1)
+- [Example usage for Calculating Pairwise Distances and Pathway Clustering](Example2)
 - [Frequent Issues](Frequent)
