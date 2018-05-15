@@ -21,14 +21,85 @@ By default,
 - __`enrichment_threshold`:__ The threshold used when filtering the individual pathway enrichment results is set to 0.05
 - __`adj_method`:__ The correction method to be used for adjusting p-values of pathway enrichment results is set to "bonferroni" 
 - __`search_method`:__ The algorithm to use when performing active subnetwork search is set to "GR". Options are greedy search ("GR"), simulated annealing ("SA") or genetic algorithm ("GA").
-- __`grMaxDepth`:__ The maximum depth in greedy search is set to 1.
-- __`grSearchDepth`:__ The search depth in greedy search is set to 1.
-- __`grOverlap`:__ The overlap threshold for results of greedy search is set to 0.5.
-- __`grSubNum`:__ The number of subnetworks to be presented in the results by greedy search is set to 1000.
 - __`iterations`:__ The number of iterations for active subnetwork search and enrichment analyses is set to 10.
-- __`pin_name_path`:__ The PIN to be used for active subnetwork search is set to "Biogrid". The PIN can be one of "Biogrid", "GeneMania", "IntAct" or "KEGG" or a user-defined SIF file (must provide "path/to/PIN.sif").If "path/to/PIN.sif", the file must comply with the PIN specifications.
+- __`pin_name_path`:__ The PIN to be used for active subnetwork search is set to "Biogrid". The PIN can be one of "Biogrid", "GeneMania", "IntAct" or "KEGG" or a user-defined SIF file (must provide "path/to/PIN.sif").If "path/to/PIN.sif", the file must comply with the SIF specifications.
 - __`score_thr`:__ The score threshold for filtering active subnetworks is set to 3.
 - __`sig_gene_thr`:__ The minimum number of significant genes for filtering active subnetworks is set to 2.
 - __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG". Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-BP", "GO-CC" and "GO-MF".
 
+# Using the Greedy Active Subnetwork Search
+As stated above the default value of `search_method` in `run_pathfindR` is "GR".
+
+To change the maximum depth, change `grMaxDepth` (default = 1). Set this to 0 for no limit:
+```r
+result <- run_pathfindR(input, grMaxDepth = 0)
+```
+
+To change the search depth, change `grSearchDepth` (default = 1):
+```r
+result <- run_pathfindR(input, grSearchDepth = 2)
+```
+
+To change the overlap threshold for results of greedy search, change `grOverlap` (default = 0.5):
+```r
+result <- run_pathfindR(input, grOverlap = 0.6)
+```
+
+To change the number of subnetworks to be presented in the results by greedy search, change `grSubNum` (default = 1000):
+```r
+result <- run_pathfindR(input, grSubNum = 1500)
+```
+
 # Using the Simulated Annealing Active Subnetwork Search
+To run using the Simulated Annealing Active Subnetwork Search (SA) with the default parameters, run the following command:
+```r
+result <- run_pathfindR(input, search_method = "SA")
+```
+
+To initialize the candidate solution with all positive nodes, change `use_all_positives` (default = FALSE):
+```r
+result <- run_pathfindR(input, search_method = "SA", use_all_positives = TRUE)
+```
+
+To change the initial (`saTemp0`, default = 1.0) and final (`saTemp1`, default = 0.01) temperatures:
+```r
+result <- run_pathfindR(input, search_method = "SA", = 2.0, saTemp1 = 0.02)
+```
+
+To change the iteration number of each SA run (`saIter`, default = 10000):
+```r
+result <- run_pathfindR(input, search_method = "SA", = 2.0, saIter = 5000)
+```
+
+# Using the Genetic Algorithm Active Subnetwork Search
+Because "GA" is time-exhaustive, if it is chosen, `iterations` gets set to 1.
+
+To run using the Genetic Algorithm Active Subnetwork Search (GA) with the default parameters, run the following command:
+```r
+result <- run_pathfindR(input, search_method = "GA")
+```
+
+To add an individual with all positive nodes, change `use_all_positives` (default = FALSE):
+```r
+result <- run_pathfindR(input, search_method = "GA", use_all_positives = TRUE)
+```
+
+To change the population size, change `gaPop` (default = 400):
+```r
+result <- run_pathfindR(input, search_method = "GA", gaPop = 250)
+```
+
+To change the iteration number of the GA run, change `gaIter` (default = 10000):
+```r
+result <- run_pathfindR(input, search_method = "GA", = 2.0, gaIter = 5000)
+```
+
+To change the number of threads used in GA, change `gaThread` (default = 5):
+```r
+result <- run_pathfindR(input, search_method = "GA", = 2.0, gaThread = 2)
+```
+
+To turn on and set the mutation rate, change `gaMut` (default = 0)
+```r
+result <- run_pathfindR(input, search_method = "GA", = 2.0, gaMut = 0.05)
+```
