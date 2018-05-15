@@ -1,7 +1,7 @@
 # Overview
 ![pathfindR Enrichment Workflow](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pathfindr.png?raw=true "pathfindr Enrichment Workflow")
 
-As illustrated above this function takes in a data frame of 3 columns: Gene Symbol, log-fold-change and adjusted p value. It then maps these genes onto a protein-protein interaction network and identifies active subnetworks. Using the genes in the active subnetwork, it performs pathway enrichment analysis. The results are returned as a data frame as well as presented in an HTML report.
+As illustrated above, this workflow takes in a data frame of 3 columns: Gene Symbol, log-fold-change and adjusted p value. It then maps these genes onto a protein-protein interaction network and identifies active subnetworks. Using the genes in the active subnetwork, it performs pathway enrichment analysis. The results are returned as a data frame as well as presented in an HTML report.
 
 The wrapper function `run_pathfindR` is used for the active-subnetwork-oriented enrichment workflow.
 
