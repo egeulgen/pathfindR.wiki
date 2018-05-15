@@ -20,12 +20,12 @@ By default,
 - __`p_val_threshold`:__ The p-value threshold for filtering the `input` data frame is set to 0.05
 - __`enrichment_threshold`:__ The threshold used when filtering the individual pathway enrichment results is set to 0.05
 - __`adj_method`:__ The correction method to be used for adjusting p-values of pathway enrichment results is set to "bonferroni" 
-- __`search_method`:__ The algorithm to use when performing active subnetwork search is set to "GR". Options are greedy search ("GR"), simulated annealing ("SA") or genetic algorithm ("GA").
+- __`search_method`:__ The algorithm to use when performing active subnetwork search is set to "GR".
 - __`iterations`:__ The number of iterations for active subnetwork search and enrichment analyses is set to 10.
-- __`pin_name_path`:__ The PIN to be used for active subnetwork search is set to "Biogrid". The PIN can be one of "Biogrid", "GeneMania", "IntAct" or "KEGG" or a user-defined SIF file (must provide "path/to/PIN.sif").If "path/to/PIN.sif", the file must comply with the SIF specifications.
+- __`pin_name_path`:__ The PIN to be used for active subnetwork search is set to "Biogrid".
 - __`score_thr`:__ The score threshold for filtering active subnetworks is set to 3.
 - __`sig_gene_thr`:__ The minimum number of significant genes for filtering active subnetworks is set to 2.
-- __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG". Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-BP", "GO-CC" and "GO-MF".
+- __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG".
 
 # Specifying the number of processes explicitly
 The function `run_pathfindR` determines the number processes the number of processes used by foreach automatically but this can be specified explicitly as well using the parameter `n_processes`:
@@ -33,10 +33,17 @@ The function `run_pathfindR` determines the number processes the number of proce
 result <- run_pathfindR(input, n_processes = 2)
 ```
 
-# Changing The Gene Sets Used For Enrichment Analysis
-The gene sets to be used for enrichment analysis can be specified using the parameter `gene_sets`. If any option other than "KEGG" is chosen, visualization of pathways are not performed.
+# Changing the Gene Sets Used for Enrichment Analysis
+The gene sets to be used for enrichment analysis can be specified using the parameter `gene_sets`. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-BP", "GO-CC" and "GO-MF". If any option other than "KEGG" is chosen, visualization of pathways are not performed.
 ```r
 result <- run_pathfindR(input, gene_sets = `BioCarta`)
+```
+
+# Changing The Protein-protein Interaction Network Used for Active Subnetwork Search
+The PIN to be used for active subnetwork search can be specified using the parameter `pin_name_path`. The PIN can be one of "Biogrid", "GeneMania", "IntAct" or "KEGG" or a user-defined SIF file (must provide "path/to/PIN.sif"). If "path/to/PIN.sif", the file must comply with the SIF specifications.
+```r
+result <- run_pathfindR(input, pin_name_path = GeneMania)
+result <- run_pathfindR(input, pin_name_path = "path\to\my\SIF\file")
 ```
 
 # Using the Greedy Active Subnetwork Search
