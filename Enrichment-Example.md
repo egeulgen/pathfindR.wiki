@@ -27,6 +27,18 @@ By default,
 - __`sig_gene_thr`:__ The minimum number of significant genes for filtering active subnetworks is set to 2.
 - __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG". Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-BP", "GO-CC" and "GO-MF".
 
+# Specifying the number of processes explicitly
+The function `run_pathfindR` determines the number processes the number of processes used by foreach automatically but this can be specified explicitly as well using the parameter `n_processes`:
+```r
+result <- run_pathfindR(input, n_processes = 2)
+```
+
+# Changing The Gene Sets Used For Enrichment Analysis
+The gene sets to be used for enrichment analysis can be specified using the parameter `gene_sets`. If any option other than "KEGG" is chosen, visualization of pathways are not performed.
+```r
+result <- run_pathfindR(input, gene_sets = `BioCarta`)
+```
+
 # Using the Greedy Active Subnetwork Search
 As stated above the default value of `search_method` in `run_pathfindR` is "GR".
 
