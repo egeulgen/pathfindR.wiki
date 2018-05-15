@@ -36,13 +36,13 @@ result <- run_pathfindR(input, n_processes = 2)
 # Changing the Gene Sets Used for Enrichment Analysis
 The gene sets to be used for enrichment analysis can be specified using the parameter `gene_sets`. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-BP", "GO-CC" and "GO-MF". If any option other than "KEGG" is chosen, visualization of pathways are not performed.
 ```r
-result <- run_pathfindR(input, gene_sets = `BioCarta`)
+result <- run_pathfindR(input, gene_sets = "BioCarta")
 ```
 
 # Changing The Protein-protein Interaction Network Used for Active Subnetwork Search
 The PIN to be used for active subnetwork search can be specified using the parameter `pin_name_path`. The PIN can be one of "Biogrid", "GeneMania", "IntAct" or "KEGG" or a user-defined SIF file (must provide "path/to/PIN.sif"). If "path/to/PIN.sif", the file must comply with the SIF specifications.
 ```r
-result <- run_pathfindR(input, pin_name_path = GeneMania)
+result <- run_pathfindR(input, pin_name_path = "GeneMania")
 result <- run_pathfindR(input, pin_name_path = "path\to\my\SIF\file")
 ```
 
@@ -87,7 +87,7 @@ result <- run_pathfindR(input, search_method = "SA", = 2.0, saTemp1 = 0.02)
 
 To change the iteration number of each SA run (`saIter`, default = 10000):
 ```r
-result <- run_pathfindR(input, search_method = "SA", = 2.0, saIter = 5000)
+result <- run_pathfindR(input, search_method = "SA", saIter = 5000)
 ```
 
 # Using the Genetic Algorithm Active Subnetwork Search
@@ -110,15 +110,15 @@ result <- run_pathfindR(input, search_method = "GA", gaPop = 250)
 
 To change the iteration number of the GA run, change `gaIter` (default = 10000):
 ```r
-result <- run_pathfindR(input, search_method = "GA", = 2.0, gaIter = 5000)
+result <- run_pathfindR(input, search_method = "GA", gaIter = 5000)
 ```
 
 To change the number of threads used in GA, change `gaThread` (default = 5):
 ```r
-result <- run_pathfindR(input, search_method = "GA", = 2.0, gaThread = 2)
+result <- run_pathfindR(input, search_method = "GA", gaThread = 2)
 ```
 
 To turn on and set the mutation rate, change `gaMut` (default = 0)
 ```r
-result <- run_pathfindR(input, search_method = "GA", = 2.0, gaMut = 0.05)
+result <- run_pathfindR(input, search_method = "GA", gaMut = 0.05)
 ```
