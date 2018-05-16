@@ -7,7 +7,7 @@ source("https://bioconductor.org/biocLite.R")
 biocLite("pathview", "AnnotationDbi", "org.Hs.eg.db")
 ```
 ## Configuration of Java on Windows
-After Java is installed, the environment variables `PATH` and `JAVA_HOME` should be configured for pathfindR to work properly. See (here)[https://www.java.com/en/download/help/path.xml] or (here)[https://stackoverflow.com/questions/15796855/java-is-not-recognized-as-an-internal-or-external-command] for instructions.
+After Java is installed, the environment variables `PATH` and `JAVA_HOME` should be configured for pathfindR to work properly. For instructions, see [here](https://www.java.com/en/download/help/path.xml) or [here](https://stackoverflow.com/questions/15796855/java-is-not-recognized-as-an-internal-or-external-command).
 
 # Installation of pathfindR
 ## From CRAN (release):
