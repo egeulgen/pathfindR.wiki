@@ -5,4 +5,4 @@
 - [Installation](Installation)
 - [Details of usage for Active-Subnetwork-Oriented Gene Set Enrichment Analysis](Enrichment%20Documentation)
 - [Details of usage for Calculating Pairwise Distances and Pathway Clustering](Clustering%20Documentation)
-- [Frequently Asked Questions](FAQ)
+- [How to use `pathmap` as a stand-alone function](Pathmap)
