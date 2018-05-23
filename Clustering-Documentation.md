@@ -20,7 +20,12 @@ The function `choose_clusters` is used for performing this workflow.
 - __Up_regulated:__ the up-regulated genes in the input involved in the given pathway, comma-separated
 - __Down_regulated:__ the down-regulated genes in the input involved in the given pathway, comma-separated
 
-For automatic determination of the number of clusters:
+The functions adds to this data frame 2 new columns:
+- __Cluster:__ the cluster to which the pathway is assigned
+- __Status:__ whether the pathway is the "Representative" pathway in its cluster or only a "Member"
+
+
+For automatic determination of the number of clusters, run with default settings:
 
 ```r
 choose_clusters(result_df)
