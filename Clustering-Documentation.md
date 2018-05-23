@@ -28,29 +28,29 @@ The functions adds to this data frame 2 new columns:
 For automatic determination of the number of clusters, run with default settings:
 
 ```r
-choose_clusters(result_df)
+RA_clustered <- choose_clusters(result_df)
 ```
 
 To display the heatmap of pathway clustering:
 
 ```r
-RA_clustered <- choose_clusters(RA_output, plot_heatmap = TRUE)
+RA_clustered <- choose_clusters(result_df, plot_heatmap = TRUE)
 ```
 
 To display the dendrogram and clusters:
 
 ```r
-RA_clustered <- choose_clusters(RA_output, plot_dend = TRUE)
+RA_clustered <- choose_clusters(result_df, plot_dend = TRUE)
 ```
 To change agglomeration method (default = "average"):
 
 ```r
-RA_clustered <- choose_clusters(RA_output, agg_method = "centroid", plot_dend = TRUE)
+RA_clustered <- choose_clusters(result_df, agg_method = "centroid", plot_dend = TRUE)
 ```
 
 For manually selecting the height at which to cut the dendrogram via the shiny application:
 ```r
-choose_clusters(RA_output, auto = FALSE)
+choose_clusters(result_df, auto = FALSE)
 ```
 
 # Only to Calculate Pairwise Distances Between Given Pathways
