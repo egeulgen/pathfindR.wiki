@@ -1,7 +1,9 @@
 # Overview
 ![Pathway Clustering Workflow](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pw_clustering.png?raw=true "Pathway Clustering Workflow")
 
-As illustrated above, this workflow takes in the resulting data frame of `run_pathfindR`. It first calculates the pairwise distances between the pathways. By default, the function clusters the pathways using this distance matrix, automatically determines the optimal number of clusters by maximizing the average silhouette width and returns a data frame with cluster assignments. (The section labeled `automatic` in the diagram above.)
+As illustrated above, this workflow takes in the resulting data frame of `run_pathfindR`. It first calculates the pairwise distances between the pathways.
+
+By default, the function clusters the pathways using this distance matrix, automatically determines the optimal number of clusters by maximizing the average silhouette width and returns a data frame with cluster assignments. (The section labeled `automatic` in the diagram above.)
 
 Alternatively, via a shiny app, presented as an HTML document, the hierarchical clustering dendrogram is visualized. In this HTML app, the user can select the agglomeration method and the distance value at which to cut the tree. The dendrogram with the cut-off value marked with a red line is dynamically visualized and the resulting cluster assignments of the pathways along with annotation of representative pathways (chosen by smallest lowest p value) are presented as a table. This table can be saved as a csv file via pressing the button `Get Pathways w\ Cluster Info`. (The section labeled `manual` in the diagram above.)
 
