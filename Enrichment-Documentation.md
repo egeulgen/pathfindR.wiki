@@ -27,6 +27,11 @@ By default,
 - __`sig_gene_thr`:__ The minimum number of significant genes for filtering active subnetworks is set to 2.
 - __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG".
 
+# Specifying the output directory
+By default, the result HTML files (and intermediate files) are saved in "pathfindR_results" under the current working directory. The user can specify the output directory by changing the argument `output_dir`:
+```r
+result <- run_pathfindR(input, output = "new_directory")
+```
 # Specifying the number of processes explicitly
 The function `run_pathfindR` determines the number processes the number of processes used by foreach automatically but this can be specified explicitly as well using the parameter `n_processes`:
 ```r
