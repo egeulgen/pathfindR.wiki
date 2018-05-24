@@ -9,5 +9,5 @@ The function returns the input data frame with genes involved in each pathway. A
 
 Example usage:
 ```r
-result_with_DEGs <- pathmap(result, gene_data)
+pw_table_with_DEGs <- pathmap(pw_table, gene_data)
 ```
