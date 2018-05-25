@@ -26,6 +26,7 @@ By default,
 - __`score_thr`:__ The score threshold for filtering active subnetworks is set to 3.
 - __`sig_gene_thr`:__ The minimum number of significant genes for filtering active subnetworks is set to 2.
 - __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG".
+- __`list_active_snw_genes`:__ Boolean value indicating whether or not to report the non-DEG active subnetwork genes in the column `non_DEG_Active_Snw_Genes`. Defaults to `FALSE`.
 
 # Specifying the output directory
 By default, the result HTML files (and intermediate files) are saved in "pathfindR_results" under the current working directory. The user can specify the output directory by changing the argument `output_dir`:
@@ -49,6 +50,13 @@ The PIN to be used for active subnetwork search can be specified using the param
 ```r
 result <- run_pathfindR(input, pin_name_path = "GeneMania")
 result <- run_pathfindR(input, pin_name_path = "path\to\my\SIF\file")
+```
+
+# Reporting the non-DEG active subnetwork genes
+By default, the argument `list_active_snw_genes` is set to `FALSE`. If `list_active_snw_genes` is set to `TRUE`, `run_pathfindR` reports the non-DEG active subnetwork genes in the output data frame within the column `non_DEG_Active_Snw_Genes`.
+
+```r
+result <- run_pathfindR(input, list_active_snw_genes = TRUE)
 ```
 
 # Using the Greedy Active Subnetwork Search
