@@ -1,3 +1,4 @@
+* [Home](https://github.com/egeulgen/pathfindR/wiki)
 * [Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
     * [Default Parameters](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#default-parameters)
@@ -9,3 +10,7 @@
     * [Greedy Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-greedy-active-subnetwork-search)
     * [Simulated Annealing Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-simulated-annealing-active-subnetwork-search)
     * [Genetic Algorithm Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
+* [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
+    * [Overview](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#overview)
+    * [Default Usage](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#default-usage-for-calculating-pairwise-distances-between-given-pathways-and-clustering-the-pathways)
+    * [Calculation of Pairwise Distances Only](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#only-to-calculate-pairwise-distances-between-given-pathways)
