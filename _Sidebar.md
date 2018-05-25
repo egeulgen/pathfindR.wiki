@@ -1,3 +1,11 @@
 * [Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation)
-
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
+    * [Default Parameters](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#default-parameters)
+    * [Output Directory](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#specifying-the-output-directory)
+    * [Number of Processes](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#specifying-the-number-of-processes-explicitly)
+    * [Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#changing-the-gene-sets-used-for-enrichment-analysis)
+    * [PIN](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#changing-the-protein-protein-interaction-network-used-for-active-subnetwork-search)
+    * [Reporting Active Subnetwork Genes](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#reporting-the-non-deg-active-subnetwork-genes)
+    * [Greedy Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-greedy-active-subnetwork-search)
+    * [Simulated Annealing Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-simulated-annealing-active-subnetwork-search)
+    * [Genetic Algorithm Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
