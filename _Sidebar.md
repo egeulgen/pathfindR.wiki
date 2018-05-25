@@ -1,4 +1,7 @@
 * [Home](https://github.com/egeulgen/pathfindR/wiki)
+* [Installation](https://github.com/egeulgen/pathfindR/wiki/Installation)
+    * [Important Notes](https://github.com/egeulgen/pathfindR/wiki/Installation#important-notes)
+    * [Installation of pathfindR](https://github.com/egeulgen/pathfindR/wiki/Installation#installation-of-pathfindr)
 * [Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
     * [Default Parameters](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#default-parameters)
