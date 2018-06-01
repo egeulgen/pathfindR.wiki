@@ -24,5 +24,5 @@ devtools::install_github("egeulgen/pathfindR")
 ## From the command line (development):
 ```bash
 git clone https://github.com/egeulgen/pathfindR.git
-R CMD INSTALL git2r
+R CMD INSTALL pathfindR
 ```
