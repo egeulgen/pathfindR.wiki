@@ -17,4 +17,5 @@
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#overview)
     * [Default Usage](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#default-usage-for-calculating-pairwise-distances-between-given-pathways-and-clustering-the-pathways)
     * [Calculation of Pairwise Distances Only](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#only-to-calculate-pairwise-distances-between-given-pathways)
+* [Pathway Scoring](https://github.com/egeulgen/pathfindR/wiki/Pathway-Scoring)
 * [Using `pathmap` as a stand-alone function](https://github.com/egeulgen/pathfindR/wiki/Pathmap)
