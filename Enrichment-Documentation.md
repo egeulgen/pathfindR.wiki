@@ -27,6 +27,7 @@ By default,
 - __`sig_gene_thr`:__ The minimum number of significant genes for filtering active subnetworks is set to 2.
 - __`gene_sets`:__ The gene sets to be used for enrichment analysis is set to "KEGG".
 - __`list_active_snw_genes`:__ Boolean value indicating whether or not to report the non-DEG active subnetwork genes in the column `non_DEG_Active_Snw_Genes`. Defaults to `FALSE`.
+- __`bubble`:__ boolean value. If TRUE, a bubble chart displaying the enrichment results is plotted. (default = TRUE)
 
 # Specifying the output directory
 By default, the result HTML files (and intermediate files) are saved in "pathfindR_results" under the current working directory. The user can specify the output directory by changing the argument `output_dir`:
