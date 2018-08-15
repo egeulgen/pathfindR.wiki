@@ -1,5 +1,3 @@
-# pathfindR Analysis with Custom Gene Sets
-
 It is possible to use `run_pathfindR()` with custom gene sets. Here we provide an example application with a gene set consisting of targets of two transcription factors.
 
 We first load and prepare the gene sets:
