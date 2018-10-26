@@ -20,3 +20,4 @@
     * [Calculation of Pairwise Distances Only](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#only-to-calculate-pairwise-distances-between-given-pathways)
 * [Pathway Scoring](https://github.com/egeulgen/pathfindR/wiki/Pathway-Scoring)
 * [Using `pathmap` as a stand-alone function](https://github.com/egeulgen/pathfindR/wiki/Pathmap)
+* [Frequently encountered issues](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues)
