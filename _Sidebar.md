@@ -2,6 +2,7 @@
 * [Installation](https://github.com/egeulgen/pathfindR/wiki/Installation)
     * [Important Notes](https://github.com/egeulgen/pathfindR/wiki/Installation#important-notes)
     * [Installation of pathfindR](https://github.com/egeulgen/pathfindR/wiki/Installation#installation-of-pathfindr)
+* [Frequently encountered issues](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues)
 * [Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
     * [Default Parameters](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#default-parameters)
@@ -20,4 +21,3 @@
     * [Calculation of Pairwise Distances Only](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#only-to-calculate-pairwise-distances-between-given-pathways)
 * [Pathway Scoring](https://github.com/egeulgen/pathfindR/wiki/Pathway-Scoring)
 * [Using `pathmap` as a stand-alone function](https://github.com/egeulgen/pathfindR/wiki/Pathmap)
-* [Frequently encountered issues](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues)
