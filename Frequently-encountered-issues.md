@@ -12,6 +12,7 @@ This is an issue with the package `pathview` that `pathfindR` depends on for KEG
 2- Unload and reload pathview, i.e.:
 
 ``` r
+detach("package:pathfindR", unload=TRUE)
 detach("package:pathview", unload=TRUE)
-library(pathview) 
+library(pathfindR) 
 ```
