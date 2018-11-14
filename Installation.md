@@ -1,10 +1,12 @@
 # Important Notes
 ## Bioconductor Packages
-pathfindR imports/depends on the following Bioconductor packages: 'pathview' 'AnnotationDbi' 'org.Hs.eg.db'. You may need to install these via:
+pathfindR imports/depends on the following Bioconductor packages: `pathview`, `AnnotationDbi` and `org.Hs.eg.db`. You may need to install these via:
 ```r
-## try http:// if https:// URLs are not supported
-source("https://bioconductor.org/biocLite.R")
-biocLite("pathview", "AnnotationDbi", "org.Hs.eg.db")
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("pathview", version = "3.8")
+BiocManager::install("AnnotationDbi", version = "3.8")
+BiocManager::install("org.Hs.eg.db", version = "3.8")
 ```
 ## Configuration of Java on Windows
 After Java is installed, the environment variables `PATH` and `JAVA_HOME` should be configured for pathfindR to work properly. For instructions, see [here](https://www.java.com/en/download/help/path.xml) or [here](https://stackoverflow.com/questions/15796855/java-is-not-recognized-as-an-internal-or-external-command).
