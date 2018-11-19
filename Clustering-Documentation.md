@@ -1,16 +1,16 @@
 # Overview
 ![Pathway Clustering Workflow](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pw_clustering.png?raw=true "Pathway Clustering Workflow")
 
-As illustrated above, this workflow takes in the resulting data frame of `run_pathfindR`. It first calculates the pairwise distances between the pathways.
+As illustrated above, this workflow takes in the resulting data frame of `run_pathfindR`. It first calculates the pairwise kappa statistics between the terms.
 
-By default, the function clusters the pathways using this distance matrix, automatically determines the optimal number of clusters by maximizing the average silhouette width and returns a data frame with cluster assignments. (The section labeled `automatic` in the diagram above.)
+By default, the function performs `hierarchical` clustering of the terms using this kappa statistics matrix (defining the distance as `-kappa_statistic`), automatically determines the optimal number of clusters by maximizing the average silhouette width and returns a data frame with cluster assignments. (The section labeled `Hierarchical Clustering` in the diagram above.)
 
-Alternatively, via a shiny app, presented as an HTML document, the hierarchical clustering dendrogram is visualized. In this HTML app, the user can select the agglomeration method and the distance value at which to cut the tree. The dendrogram with the cut-off value marked with a red line is dynamically visualized and the resulting cluster assignments of the pathways along with annotation of representative pathways (chosen by smallest lowest p value) are presented as a table. This table can be saved as a csv file via pressing the button `Get Pathways w\ Cluster Info`. (The section labeled `manual` in the diagram above.)
+Alternatively, the `fuzzy` clustering method (as described in _Huang DW, Sherman BT, Tan Q, et al. The DAVID Gene Functional Classification Tool: a novel biological module-centric algorithm to functionally analyze large gene lists. Genome Biol. 2007;8(9):R183._) can be performed. (The section labeled `Fuzzy Clustering` in the diagram above.)
 
-The function `choose_clusters` is used for performing this workflow.
+The function `cluster_pathways` is used for performing this workflow.
 
-# Default Usage for Calculating Pairwise Distances Between Given Pathways and Clustering the Pathways
-`choose_clusters` takes in the resulting data frame of `run_pathfindR`, named `result_df` here, which consists of 8 columns:
+# Default Usage for Calculating Pairwise Kappa Statistics Between Given Terms and Clustering the Terms
+`cluster_pathways` takes in the resulting data frame of `run_pathfindR`, named below `result_df`, which consists of 8 columns:
 - __ID:__ KEGG ID of the enriched pathway
 - __Pathway:__ Description of the enriched pathway
 - __Fold_Enrichment:__ Fold enrichment value for the enriched pathway
@@ -25,41 +25,30 @@ The functions adds to this data frame 2 new columns:
 - __Status:__ whether the pathway is the "Representative" pathway in its cluster or only a "Member"
 
 
-For automatic determination of the number of clusters, run with default settings:
+For `hierarchical` clustering, run with default settings:
 
 ```r
-RA_clustered <- choose_clusters(result_df)
+clustered_df <- cluster_pathways(result_df)
 ```
 
-To display the heatmap of pathway clustering:
+To display the heat map while performing hierarchical clustering:
 
 ```r
-RA_clustered <- choose_clusters(result_df, plot_heatmap = TRUE)
+clustered_df <- cluster_pathways(result_df, plot_hmap = TRUE)
 ```
 
-To display the dendrogram and clusters:
+To display the dendrogram and the optimal clusters:
 
 ```r
-RA_clustered <- choose_clusters(result_df, plot_dend = TRUE)
+RA_clustered <- cluster_pathways(result_df, plot_dend = TRUE)
 ```
 To change agglomeration method (default = "average"):
 
 ```r
-RA_clustered <- choose_clusters(result_df, agg_method = "centroid", plot_dend = TRUE)
+RA_clustered <- cluster_pathways(result_df, hclu_method = "centroid", plot_dend = TRUE)
 ```
 
-For manually selecting the height at which to cut the dendrogram via the shiny application:
+For `fuzzy` clustering:
 ```r
-choose_clusters(result_df, auto = FALSE)
-```
-
-# Only to Calculate Pairwise Distances Between Given Pathways
-The users have the option to only calculate pairwise distances between given pathways, and optionally hierarchically cluster them and display the resulting heatmap, using the function `cluster_pathways`. This function takes in the pathway IDs, automatically determining which gene sets they are from (e.g., "KEGG", "BioCarta" or "Reactome").
-
-```r
-cluster_pathways(pathway_ids)
-## To plot the heat map of pathway clustering
-cluster_pathways(pathway_ids, plot_heatmap = TRUE)
-## To plot the heat map of pathway clustering and change the agglomeration method (default = "average")
-cluster_pathways(pathway_ids, agg_method = "complete", plot_heatmap = TRUE)
+cluster_pathways(result_df, method = "fuzzy")
 ```
