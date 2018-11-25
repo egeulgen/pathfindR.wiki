@@ -3,7 +3,7 @@
 
 As illustrated above, this workflow takes in the resulting data frame of `run_pathfindR`. It first calculates the pairwise kappa statistics between the terms.
 
-By default, the function performs `hierarchical` clustering of the terms using this kappa statistics matrix (defining the distance as `-kappa_statistic`), automatically determines the optimal number of clusters by maximizing the average silhouette width and returns a data frame with cluster assignments. (The section labeled `Hierarchical Clustering` in the diagram above.)
+By default, the function performs `hierarchical` clustering of the terms using this kappa statistics matrix (defining the distance as `1 - kappa statistic`), automatically determines the optimal number of clusters by maximizing the average silhouette width and returns a data frame with cluster assignments. (The section labeled `Hierarchical Clustering` in the diagram above.)
 
 Alternatively, the `fuzzy` clustering method (as described in _Huang DW, Sherman BT, Tan Q, et al. The DAVID Gene Functional Classification Tool: a novel biological module-centric algorithm to functionally analyze large gene lists. Genome Biol. 2007;8(9):R183._) can be performed. (The section labeled `Fuzzy Clustering` in the diagram above.)
 
