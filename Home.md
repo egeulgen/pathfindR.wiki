@@ -18,6 +18,7 @@
     * [Simulated Annealing Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-simulated-annealing-active-subnetwork-search)
     * [Genetic Algorithm Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
 * [Enrichment Analysis with Custom Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-Using-Custom-Gene-Sets)
+* [Enrichment Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-using-Non-human-Organism-Data)
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#overview)
     * [Default Usage](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#default-usage-for-calculating-pairwise-distances-between-given-pathways-and-clustering-the-pathways)
