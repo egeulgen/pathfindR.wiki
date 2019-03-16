@@ -25,7 +25,7 @@ When performing `pathfindR` analysis, the user may receive the following warning
 Did not find any enriched pathways!
 ```
 
-This usually happens because the number of significant input genes are low (hard to set a size). Possible solutions to overcome this issue:
+This usually happens because the number of significant input genes are low (hard to set a size). Possible solutions to overcome this issue (Be aware that these will possibly increase the number of false positive pathways):
 
 1. **Change your input gene p value threshold** If you're supplying the whole list of DE/DM/etc. results (i.e. without filtering), you can change the `p_val_threshold` argument of `run_pathfindR` (default = 0.05).
 1. **Change the `enrichment_threshold`** this argument sets the threshold used when filtering individual iterations' pathway enrichment results (default = 0.05)
