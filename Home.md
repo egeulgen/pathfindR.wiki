@@ -24,4 +24,4 @@
 * [Enrichment Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-using-Non-human-Organism-Data)
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
 * [Pathway Scoring](https://github.com/egeulgen/pathfindR/wiki/Pathway-Scoring)
-* [Using `pathmap` as a stand-alone function](https://github.com/egeulgen/pathfindR/wiki/Pathmap)
+* [Visualization of Enriched Pathways](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Pathways)
