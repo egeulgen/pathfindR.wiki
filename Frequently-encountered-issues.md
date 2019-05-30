@@ -18,7 +18,7 @@ library(pathfindR)
 ```
 ## Error in { : task 1 failed - "cannot open the connection"
 
-The multiple iterations of `run_pathfindR` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (once) using the script below:
+The multiple iterations of `run_pathfindR` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (as performed within `run_pathfindR` multiple times in parallel) using the script below:
 
 ```r
 library(pathfindR)
