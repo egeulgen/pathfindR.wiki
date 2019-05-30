@@ -16,6 +16,30 @@ detach("package:pathfindR", unload=TRUE)
 detach("package:pathview", unload=TRUE)
 library(pathfindR) 
 ```
+## Error in { : task 1 failed - "cannot open the connection"
+
+The multiple iterations of `run_pathfindR` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (once) using the script below:
+
+```r
+library(pathfindR)
+
+pin_path <- return_pin_path(pin_name_path = "Biogrid")
+processed_data <- input_processing(input = RA_input, 
+                                 p_val_threshold = 0.05,
+                                 pin_path = pin_path,
+                                 human_genes = TRUE)
+
+###### Active Subnetwork Search - !!! This is most likely where the error occurs!!!
+## This will search for active subnetworks, return them as a list and write them under active_snw_search in the current working directory
+active_snws <- active_snw_search(processed_data, pin_path, snws_file = "subnetworks", search_method = "GR")
+
+###### Enrichment analysis 
+enrichment_res <- enrichment_analyses(active_snws, gene_sets = "KEGG",
+                                      pin_path = pin_path,
+                                      input_genes = processed_data$GENE,
+                                      list_active_snw_genes = TRUE)
+```
+
 
 ## Did not find any enriched pathways!
 
