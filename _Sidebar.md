@@ -22,3 +22,4 @@
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
 * [Pathway Scoring](https://github.com/egeulgen/pathfindR/wiki/Pathway-Scoring)
 * [Visualization of Enriched Pathways](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Pathways)
+* [How to run pathfindR using Docker image](https://github.com/egeulgen/pathfindR/wiki/How-to-run-pathfindR-using-Docker-image)
