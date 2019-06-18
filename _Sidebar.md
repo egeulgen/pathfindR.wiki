@@ -17,6 +17,7 @@
     * [Greedy Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-greedy-active-subnetwork-search)
     * [Simulated Annealing Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-simulated-annealing-active-subnetwork-search)
     * [Genetic Algorithm Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
+    * [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm)
 * [Enrichment Analysis with Custom Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-Using-Custom-Gene-Sets)
 * [Enrichment Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-using-Non-human-Organism-Data)
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
