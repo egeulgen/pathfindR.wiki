@@ -4,7 +4,11 @@ For performing non-human active-subnetwork-oriented pathway enrichment analysis,
 * organism-specific protein interaction network (PIN) data
 * organism-specific gene sets data
 
-After obtaining and processing these data, the user can run `pathfindR` using custom parameters.
+After obtaining and processing these data, the user can run `pathfindR` using custom parameters, as described below.
+
+# Important Notes
+* To have compatible gene symbols among the PIN, gene-sets and input genes, the user is advised to transform the provided symbols in the same way (e.g. convert every symbol to all capital letters: Dlgap5 >>> DLGAP5)
+* Because the non-human organism-specific PIN will likely contain less interactions than the Homo sapiens PIN, pathfindR may result in less (or even no) enriched pathways.
 
 # Organism-specific PIN data
 We recommend obtaining the organism-specific PIN from [BioGRID](https://downloads.thebiogrid.org/BioGRID). Under "Current-Release", download `BIOGRID-ORGANISM-X.X.X.tab2.zip`. This contains PIN data for a large number of organisms. The data the user needs is named as `BIOGRID-ORGANISM-YOUR_ORGANISM-X.X.X.tab.txt` (e.g. BIOGRID-ORGANISM-Mus_musculus-3.5.169.tab.txt).
