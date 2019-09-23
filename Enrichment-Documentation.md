@@ -8,8 +8,12 @@ The wrapper function `run_pathfindR` is used for the active-subnetwork-oriented 
 # Default Parameters
 As stated above the wrapper function `run_pathfindR` requires the `input` to be a data frame of 3 columns:
 - Gene Symbol: HGNC gene symbols of genes of interest
-- Change value: Preferably log-fold-change for the given genes
+- Change value: Preferably log-fold-change for the given genes (OPTIONAL).
 - Adjusted p value associated with the test (e.g. differential expression, differential methylation)
+
+Using the gene symbols and the associated p values, pathfindR filters the input data frame (i.e. p <= `p_val_threshold`), identifies and filters active subnetworks, and finally performs enrichment analyses on the filtered subnetworks.
+
+Change values are only for pathway diagram visualizations (via `pathview`, which normalizes the values between -1 and 1).
 
 To run with the default parameters, run the following command:
 ```r
