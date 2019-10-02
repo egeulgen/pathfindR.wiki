@@ -22,6 +22,6 @@
 * [Enrichment Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-using-Non-human-Organism-Data)
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
 * [Term-Gene Graph](https://github.com/egeulgen/pathfindR/wiki/Term-Gene-Graph)
-* [Pathway Scoring](https://github.com/egeulgen/pathfindR/wiki/Pathway-Scoring)
+* [Enriched Term Scoring](https://github.com/egeulgen/pathfindR/wiki/Enriched-Term-Scoring)
 * [Visualization of Enriched Pathways](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Pathways)
 * [How to run pathfindR using Docker image](https://github.com/egeulgen/pathfindR/wiki/How-to-run-pathfindR-using-Docker-image)
