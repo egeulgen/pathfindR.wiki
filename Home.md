@@ -8,7 +8,7 @@
 * [Frequently encountered issues](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues)
     * ['gene.idtype.bods' not found](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#geneidtypebods-not-found)
     * [Error in { : task 1 failed - "cannot open the connection"](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#error-in---task-1-failed---cannot-open-the-connection)
-    * [Did not find any enriched pathways!](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#did-not-find-any-enriched-pathways)
+    * [Did not find any enriched terms!](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#did-not-find-any-enriched-terms)
 * [Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
     * [Default Parameters](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#default-parameters)
