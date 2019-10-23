@@ -1,19 +1,19 @@
 # Overview
 ![pathfindR Enrichment Workflow](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pathfindr.png?raw=true "pathfindr Enrichment Workflow")
 
-As illustrated above, this workflow takes in a data frame of 3 columns: Gene Symbol, log-fold-change and adjusted p value. It then maps these genes onto a protein-protein interaction network and identifies active subnetworks. Using the genes in the active subnetwork, it performs pathway enrichment analysis. The results are returned as a data frame as well as presented in an HTML report.
+As illustrated above, `pathfindR` proposes to leverage information from a PIN to identify distinct active subnetworks and then perform pathway enrichment analyses on these subnetworks. Mapping the input genes with the associated p values onto the PIN (after processing the input), active subnetwork search is performed. The resulting active subnetworks are then filtered based on their scores and the number of significant genes they contain. These filtered list of active subnetworks are then used for enrichment analyses, i.e. using the genes in each of the active subnetworks, the significantly enriched terms (pathways/gene sets) are identified. Enriched terms with adjusted p values larger than the given threshold are discarded and the lowest adjusted p value (over all active subnetworks) for each term is kept. This process of `active subnetwork search + enrichment analyses` is repeated for a selected number of iterations, performed in parallel. Over all iterations, the lowest and the highest adjusted-p values, as well as number of occurrences over all iterations are reported for each significantly enriched term in the result data frame. An HTML report containing the results is also provided.
 
-The wrapper function `run_pathfindR` is used for the active-subnetwork-oriented enrichment workflow.
+For convenience, we provide  the wrapper function `run_pathfindR()` to be used for the active-subnetwork-oriented enrichment analysis. The input for this function must be a data frame consisting of the following columns: `Gene Symbols`, `Change Values` (optional) and `p values`. 
 
 # Default Parameters
-As stated above the wrapper function `run_pathfindR` requires the `input` to be a data frame of 3 columns:
+As stated above the wrapper function `run_pathfindR()` requires the `input` to be a data frame of 3 (or 2) columns:
 - Gene Symbol: HGNC gene symbols of genes of interest
 - Change value: Preferably log-fold-change for the given genes (OPTIONAL).
-- Adjusted p value associated with the test (e.g. differential expression, differential methylation)
+- P value: (preferably adjusted) p value associated with the test (e.g. differential expression, differential methylation)
 
 Using the gene symbols and the associated p values, pathfindR filters the input data frame (i.e. p <= `p_val_threshold`), identifies and filters active subnetworks, and finally performs enrichment analyses on the filtered subnetworks.
 
-Change values are only for pathway diagram visualizations (via `pathview`, which normalizes the values between -1 and 1).
+Change values are only used for pathway diagram visualizations (via `pathview`, which normalizes the values between -1 and 1).
 
 To run with the default parameters, run the following command:
 ```r
