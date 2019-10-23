@@ -16,6 +16,9 @@ detach("package:pathfindR", unload=TRUE)
 detach("package:pathview", unload=TRUE)
 library(pathfindR) 
 ```
+
+***
+
 ## Error in { : task 1 failed - "cannot open the connection"
 
 The multiple iterations of `run_pathfindR()` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (as performed within `run_pathfindR()` multiple times in parallel) using the script below:
@@ -27,19 +30,21 @@ pin_path <- return_pin_path(pin_name_path = "Biogrid")
 processed_data <- input_processing(input = RA_input, 
                                  p_val_threshold = 0.05,
                                  pin_path = pin_path,
-                                 human_genes = TRUE)
+                                 convert2alias = TRUE)
 
 ###### Active Subnetwork Search - !!! This is most likely where the error occurs!!!
 ## This will search for active subnetworks, return them as a list and write them under active_snw_search in the current working directory
 active_snws <- active_snw_search(processed_data, pin_path, snws_file = "subnetworks", search_method = "GR")
 
 ###### Enrichment analysis 
-enrichment_res <- enrichment_analyses(active_snws, gene_sets = "KEGG",
+enrichment_res <- enrichment_analyses(snws = active_snws, 
+                                      sig_genes_vec = input_processed$GENE,
                                       pin_path = pin_path,
-                                      input_genes = processed_data$GENE,
-                                      list_active_snw_genes = TRUE)
+                                      genes_by_term = kegg_genes,
+                                      term_descriptions = kegg_descriptions)
 ```
 
+***
 
 ## Did not find any enriched terms!
 
@@ -55,3 +60,5 @@ This usually happens because the number of significant input genes are low (hard
 1. **Change the `enrichment_threshold`** this argument sets the threshold used when filtering individual iterations' enrichment results (default = 0.05)
 1. **Change the `adj_method` argument** `adj_method` specifies the correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni')
 1. **Change one or both of the subnetwork filtering arguments: `score_quan_thr` or `sig_gene_thr`** The first is the quantile threshold for filtering active subnetworks using their scores (default 0.80, i.e. the 80th percentile). The latter argument (`sig_gene_thr`) is the threshold for minimum number of significant genes in a subnetwork (Default = 10). Lowering these values will result in less stringent filtering of the active subnetworks, and will therefore result in a higher number of enriched terms.
+
+***
