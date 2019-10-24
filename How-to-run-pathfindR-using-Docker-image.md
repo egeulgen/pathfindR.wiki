@@ -28,6 +28,6 @@ h_clusters <- cluster_enriched_terms(enrichment_res = result)
 saveRDS(h_clusters, "h_clusters.RDS")
 
 # fuzzy clustering of enriched terms
-f_clusters <- cluster_pathways(res, method = "fuzzy")
+f_clusters <- cluster_enriched_terms(res, method = "fuzzy")
 saveRDS(f_clusters, "f_clusters.RDS")
 ```
