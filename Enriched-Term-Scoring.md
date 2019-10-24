@@ -10,26 +10,32 @@ _GS_ is the gene score per sample matrix and is defined as:
 
 where _EM_ is the expression matrix (columns are samples, rows are genes), <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bar{x}_g" title="\bar{x}_g" /> is the mean expression value of the gene and <img src="https://latex.codecogs.com/gif.latex?\inline&space;s_g" title="s_g" /> is the standard deviaton of the expression values for the gene.
 
-![Pathway Scoring per Sample](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pw_score_hmap.png?raw=true "Pathway Scoring per Sample")
+![Agglomerated Scores for all Enriched Terms per Sample](https://github.com/egeulgen/pathfindR/blob/master/vignettes/score_hmap.png?raw=true "Scoring per Sample")
 
-An example application is provided below:
+Basic usage:
+```r
+score_matrix <- calculate_scores(enrichment_table, expression_mat)
+```
+
+If a vector of cases are provided, the heat map is faceted by cases and controls:
+```r
+## Vector of "Case" IDs
+cases <- c("Case1", "Case2", "Case3", "Case4", 
+           "Case5", "Case6", "Case7", "Case8")
+
+## Calculate pathway scores and plot heat map
+score_matrix <- calculate_scores(enrichment_table, expression_mat, cases)
+```
+
+If you wish not to plot the heat map:
 
 ```r
-## Pathway data frame
-pws_table <- pathfindR::RA_clustered
-# selecting "Representative" pathways for clear visualization
-pws_table <- pws_table[pws_table$Status == "Representative", ]
+score_matrix <- calculate_scores(enrichment_table, expression_mat, cases, plot_hmap = FALSE)
+```
 
-## Expression matrix
-exp_mat <- pathfindR::RA_exp_mat
 
-## Vector of "Case" IDs
-cases <- c("GSM389703", "GSM389704", "GSM389706", "GSM389708", 
-           "GSM389711", "GSM389714", "GSM389716", "GSM389717", 
-           "GSM389719", "GSM389721", "GSM389722", "GSM389724", 
-           "GSM389726", "GSM389727", "GSM389730", "GSM389731", 
-           "GSM389733", "GSM389735")
+If you wish to use term descriptions (instead of names by default):
 
-## Calculate pathway scores and plot heatmap
-score_matrix <- calculate_pw_scores(pws_table, exp_mat, cases)
+```r
+score_matrix <- calculate_scores(enrichment_table, expression_mat, cases, use_description = TRUE)
 ```
