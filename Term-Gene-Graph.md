@@ -1,8 +1,8 @@
 # Term-Gene Graph
 
-The function `term_gene_graph` (adapted from the Gene-Concept network visualization by the R package `enrichplot`) can be utilized to visualize which genes are involved in the enriched terms. The function creates the term-gene graph which shows the connections between genes and biological terms (enriched pathways or gene sets). This allows for the investigation of multiple terms to which significant genes are related. The graph also enables determination of the degree of overlap between the enriched terms by identifying shared and/or distinct significant genes.
+The function `term_gene_graph()` (adapted from the Gene-Concept network visualization by the R package `enrichplot`) can be utilized to visualize which genes are involved in the enriched terms. The function creates the term-gene graph which shows the connections between genes and biological terms (enriched pathways or gene sets). This allows for the investigation of multiple terms to which significant genes are related. The graph also enables determination of the degree of overlap between the enriched terms by identifying shared and/or distinct significant genes.
 
-By default, the function visualizes the term-gene graph for the top 10 enriched pathways:
+By default, the function visualizes the term-gene graph for the top 10 enriched terms:
 
 ```r
 term_gene_graph(output_df)
