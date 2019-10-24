@@ -20,20 +20,20 @@ score_matrix <- calculate_scores(enrichment_table, expression_mat)
 If a vector of cases are provided, the heat map is faceted by cases and controls:
 ```r
 ## Vector of "Case" IDs
-cases <- c("Case1", "Case2", "Case3", "Case4", 
+case_vec <- c("Case1", "Case2", "Case3", "Case4", 
            "Case5", "Case6", "Case7", "Case8")
 
 ## Calculate pathway scores and plot heat map split by cases and controls
-score_matrix <- calculate_scores(enrichment_table,
-                                 expression_mat,
-                                 cases)
+score_matrix <- calculate_scores(enrichment_table = result,
+                                 exp_mat = expression_mat,
+                                 cases = case_vec)
 ```
 
 If you wish not to plot the heat map:
 
 ```r
-score_matrix <- calculate_scores(enrichment_table, 
-                                 expression_mat, 
+score_matrix <- calculate_scores(enrichment_table = result,
+                                 exp_mat = expression_mat, 
                                  plot_hmap = FALSE)
 ```
 
@@ -41,7 +41,7 @@ score_matrix <- calculate_scores(enrichment_table,
 If you wish to use term descriptions (instead of names by default):
 
 ```r
-score_matrix <- calculate_scores(enrichment_table,
-                                 expression_mat,
+score_matrix <- calculate_scores(enrichment_table = result,
+                                 exp_mat = expression_mat,
                                  use_description = TRUE)
 ```
