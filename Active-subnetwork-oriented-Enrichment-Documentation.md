@@ -16,6 +16,18 @@ result <- run_pathfindR(input_df)
 
 For a detailed description on all arguments of `run_pathfindR()`, see the next section.
 
+The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
+
+- __ID:__ ID of the enriched term
+- __Term_Description:__ Description of the enriched term
+- __Fold_Enrichment:__ Fold enrichment value for the enriched term (Calculated using ONLY the input genes)
+- __occurrence:__ the number of iterations that the given term was found to enriched over all iterations
+- __lowest_p:__ the lowest adjusted-p value of the given term over all iterations
+- __highest_p:__ the highest adjusted-p value of the given term over all iterations
+- __non_DEG_Active_Snw_Genes (OPTIONAL):__ the non-DEG active subnetwork genes, comma-separated
+- __Up_regulated:__ the up-regulated genes (as determined by ‘change value' > 0, if the 'change column' was provided) in the input involved in the given term’s gene set, comma-separated. If change column not provided, all affected are listed here.
+- __Down_regulated:__ the down-regulated genes (as determined by ‘change value' < 0, if the 'change column' was provided) in the input involved in the given term’s gene set, comma-separated
+
 ***
 
 # All arguments of run_pathfindR()
