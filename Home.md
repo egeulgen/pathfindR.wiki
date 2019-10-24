@@ -1,5 +1,7 @@
 # Welcome to pathfindR's documentation!
-`pathfindR` is a tool for pathway enrichment analysis via active subnetworks. The package also offers the option to cluster the enriched pathways and choose representative pathways. 
+`pathfindR` is a tool for enrichment analysis via active subnetworks. pathfindR is a tool for enrichment analysis utilizing active subnetworks. The main workflow identifies active subnetworks in a protein-protein interaction network using a user-provided list of genes and associated p values. It then performs enrichment analyses on the identified subnetworks, identifying enriched terms (i.e. pathways or, more broadly, gene sets) that possibly underlie the phenotype of interest. pathfindR also offers functionalities to cluster the enriched terms and identify representative terms in each cluster, to score the enriched terms per sample and to visualize analysis results. 
+
+The enrichment, clustering and other methods implemented in pathfindR are described in detail in Ulgen E, Ozisik O, Sezerman OU. 2019. pathfindR: An R Package for Comprehensive Identification of Enriched Pathways in Omics Data Through Active Subnetworks. Front. Genet. <doi:10.3389/fgene.2019.00858>.
 
 ## Pages
 * [Installation](https://github.com/egeulgen/pathfindR/wiki/Installation)
@@ -9,18 +11,14 @@
     * ['gene.idtype.bods' not found](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#geneidtypebods-not-found)
     * [Error in { : task 1 failed - "cannot open the connection"](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#error-in---task-1-failed---cannot-open-the-connection)
     * [Did not find any enriched terms!](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#did-not-find-any-enriched-terms)
-* [Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation)
-    * [Overview](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
-    * [Default Parameters](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#default-parameters)
-    * [Output Directory](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#specifying-the-output-directory)
-    * [Number of Processes](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#specifying-the-number-of-processes-explicitly)
-    * [Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#changing-the-gene-sets-used-for-enrichment-analysis)
-    * [Changing the PIN](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#changing-the-protein-protein-interaction-network-used-for-active-subnetwork-search)
-    * [Reporting Active Subnetwork Genes](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#reporting-the-non-deg-active-subnetwork-genes)
-    * [Greedy Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-greedy-active-subnetwork-search)
-    * [Simulated Annealing Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#using-the-simulated-annealing-active-subnetwork-search)
-    * [Genetic Algorithm Active Subnetwork Search](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#overview)
-    * [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm)
+* [Active-subnetwork-oriented Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation)
+    * [Overview](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#overview-of-active-subnetwork-oriented-enrichment-analysis)
+    * [All Arguments of `run_pathfindR()`](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation##all-arguments-of-run_pathfindr)
+    * [Specifying the Output Directory](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#specifying-the-output-directory)
+    * [Changing the Gene Sets Used for Enrichment Analyses](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#changing-the-gene-sets-used-for-enrichment-analyses)
+    * [Filtering Enriched Terms by Adjusted-p Values](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#filtering-enriched-terms-by-adjusted-p-values)
+    * [Changing the Protein-protein Interaction Network](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#changing-the-protein-protein-interaction-network)
+    * [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm)
 * [Enrichment Analysis with Custom Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-Using-Custom-Gene-Sets)
 * [Enrichment Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Enrichment-Analysis-using-Non-human-Organism-Data)
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
