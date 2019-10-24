@@ -8,7 +8,7 @@
     * [Did not find any enriched terms!](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#did-not-find-any-enriched-terms)
 * [Active-subnetwork-oriented Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#overview-of-active-subnetwork-oriented-enrichment-analysis)
-    * [All Arguments of `run_pathfindR()`](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation##all-arguments-of-run_pathfindr)
+    * [All Arguments of `run_pathfindR()`](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#all-arguments-of-run_pathfindr)
     * [Specifying the Output Directory](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#specifying-the-output-directory)
     * [Changing the Gene Sets Used for Enrichment Analyses](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#changing-the-gene-sets-used-for-enrichment-analyses)
     * [Filtering Enriched Terms by Adjusted-p Values](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#filtering-enriched-terms-by-adjusted-p-values)
