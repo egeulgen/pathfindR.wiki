@@ -1,12 +1,12 @@
 If the user has omics results for an organism other than Homo sapiens, it is still possible to run `pathfindR` for enrichment analysis. This page contains a step-by-step guide on performing `pathfindR` analysis on non-human data.
 
-For performing non-human active-subnetwork-oriented pathway enrichment analysis, the user needs the following resources:
+For performing non-human active-subnetwork-oriented enrichment analysis, the user needs the following resources:
 * organism-specific protein interaction network (PIN) data
 * organism-specific gene sets data
 
 After obtaining and processing these data, the user can run `pathfindR` using custom parameters, as described below.
 
-> Important Note: Because the non-human organism-specific PIN will likely contain less interactions than the Homo sapiens PIN, pathfindR may result in less (or even no) enriched pathways!
+> Important Note: Because the non-human organism-specific PIN will likely contain less interactions than the Homo sapiens PIN, pathfindR may result in less (or even no) enriched terms!
 
 ***
 
