@@ -24,40 +24,34 @@ For a detailed description on all arguments of `run_pathfindR()`, see the next s
   - Gene Symbol: Gene symbols of genes of interest
   - Change value: Preferably log-fold-change for the given genes (OPTIONAL). (This is only used for visualization of input genes in enriched terms' gene sets)
   - P value: (preferably adjusted) p value associated with the test (e.g. differential expression, differential methylation)
+- __`p_val_threshold`:__ the adjusted-p value threshold to use when filtering the input data frame. Must a numeric value between 0 and 1. (default = 0.05)
+- __`convert2alias`:__ boolean to indicate whether or not to convert gene symbols in the input that are not found in the PIN to an alias symbol found in the PIN (default = TRUE) IMPORTANT NOTE: the conversion uses human gene symbols/alias symbols.
 
-## Gene Set Arguments
+## Active-subnetwork-search-related Arguments
 
-- __`gene_sets`:__ Name of the gene sets to be used for enrichment analysis. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC", "GO-MF" or "Custom". If "Custom", the arguments custom_genes and custom_descriptions must be specified. (default = "KEGG")	
-- __`min_gset_size`:__ minimum number of genes a term must contain (default = 10)
-- __`max_gset_size`:__ maximum number of genes a term must contain (default = 10)
-- __`custom_genes`:__ a list containing the genes involved in each custom term. Each element is a vector of gene symbols located in the given custom term. Names should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
-- __`custom_descriptions`:__ A vector containing the descriptions for each custom term. Names of the vector should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
-
-## 
+- __`pin_name_path`:__ Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "GeneMania", "IntAct", "KEGG"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid". The PIN is used for both active subnetwork identification and enrichment analyses (i.e. all of the genes in the PIN are used as background genes in ORAs)
+- __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (default: GR)
+- __`score_quan_thr`:__	Active subnetwork score quantile threshold used in filtering active subnetworks (Default = 0.80)
+- __`sig_gene_thr`:__ Threshold for minimum number of significant genes used in filtering active subnetworks (Default = 10)
+- __`silent_option`:__ Boolean value indicating whether to print the messages to the console (FALSE) or print to a file (TRUE) during active subnetwork search (default = TRUE). This argument was added because during parallel runs, the console messages get mixed up.
 
 
-pin_name_path	
-Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "GeneMania", "IntAct", "KEGG"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid".
+### Greedy Search Arguments
+grMaxDepth	
+Sets max depth in greedy search, 0 for no limit (Default = 1)
 
-p_val_threshold	
-the adjusted-p value threshold to use when filtering the input data frame. Must a numeric value between 0 and 1. (default = 0.05)
+grSearchDepth	
+Search depth in greedy search (Default = 1)
 
-visualize_enriched_terms	
-Boolean value to indicate whether or not to create diagrams for enriched terms (default = TRUE)
+grOverlap	
+Overlap threshold for results of greedy search (Default = 0.5)
 
-convert2alias	
-boolean to indicate whether or not to convert gene symbols in the input that are not found in the PIN to an alias symbol found in the PIN (default = TRUE) IMPORTANT NOTE: the conversion uses human gene symbols/alias symbols.
+grSubNum	
+Number of subnetworks to be presented in the results (Default = 1000)
 
-enrichment_threshold	
-adjusted-p value threshold used when filtering enrichment results
 
-adj_method	
-correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni', see ?p.adjust)
-
-search_method	
-algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (Default:GR. Can be one of c("GR", "SA", "GA"))
-
-use_all_positives	
+- __`use_all_positives`:__
+	
 if TRUE: in GA, adds an individual with all positive nodes. In SA, initializes candidate solution with all positive nodes. (Default = FALSE)
 
 saTemp0	
@@ -81,17 +75,26 @@ Number of threads to be used in GA (Default = 5)
 gaMut	
 For GA, applies mutation with given mutation rate (Default = 0, i.e. mutation off)
 
-grMaxDepth	
-Sets max depth in greedy search, 0 for no limit (Default = 1)
 
-grSearchDepth	
-Search depth in greedy search (Default = 1)
 
-grOverlap	
-Overlap threshold for results of greedy search (Default = 0.5)
 
-grSubNum	
-Number of subnetworks to be presented in the results (Default = 1000)
+## Enrichment-related Arguments
+
+- __`gene_sets`:__ Name of the gene sets to be used for enrichment analysis. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC", "GO-MF" or "Custom". If "Custom", the arguments custom_genes and custom_descriptions must be specified. (default = "KEGG")	
+- __`min_gset_size`:__ Minimum number of genes a term must contain (default = 10)
+- __`max_gset_size`:__ Maximum number of genes a term must contain (default = 10)
+- __`custom_genes`:__ A list containing the genes involved in each custom term. Each element is a vector of gene symbols located in the given custom term. Names should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
+- __`custom_descriptions`:__ A vector containing the descriptions for each custom term. Names of the vector should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
+- __`adj_method`:__ Correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni', see ?p.adjust)
+- __`enrichment_threshold`:__ Adjusted-p value threshold used when filtering enrichment results
+
+list_active_snw_genes	
+boolean value indicating whether or not to report the non-DEG active subnetwork genes for the active subnetwork which was enriched for the given term with the lowest p value (default = FALSE)
+
+
+
+visualize_enriched_terms	
+Boolean value to indicate whether or not to create diagrams for enriched terms (default = TRUE)
 
 iterations	
 number of iterations for active subnetwork search and enrichment analyses (Default = 10. Gets set to 1 for Genetic Algorithm)
@@ -99,26 +102,12 @@ number of iterations for active subnetwork search and enrichment analyses (Defau
 n_processes	
 optional argument for specifying the number of processes used by foreach. If not specified, the function determines this automatically (Default == NULL. Gets set to 1 for Genetic Algorithm)
 
-score_quan_thr	
-active subnetwork score quantile threshold (Default = 0.80)
-
-sig_gene_thr	
-threshold for minimum number of significant genes (Default = 10)
-
 bubble	
 boolean value. If TRUE, a bubble chart displaying the enrichment results is plotted. (default = TRUE)
 
 output_dir	
 the directory to be created where the output and intermediate files are saved (default: "pathfindR_Results")
 
-list_active_snw_genes	
-boolean value indicating whether or not to report the non-DEG active subnetwork genes for the active subnetwork which was enriched for the given term with the lowest p value (default = FALSE)
-
-silent_option	
-boolean value indicating whether to print the messages to the console (FALSE) or print to a file (TRUE) during active subnetwork search (default = TRUE). This option was added because during parallel runs, the console messages get mixed up.
-
-- __``:__
-- __``:__
 
 
 # Specifying the output directory
