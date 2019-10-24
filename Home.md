@@ -25,5 +25,5 @@ The enrichment, clustering and other methods implemented in pathfindR are descri
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
 * [Term-Gene Graph](https://github.com/egeulgen/pathfindR/wiki/Term-Gene-Graph)
 * [Enriched Term Scoring](https://github.com/egeulgen/pathfindR/wiki/Enriched-Term-Scoring)
-* [Visualization of Enriched Pathways](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Pathways)
+* [Visualization of Enriched Terms](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Terms)
 * [How to run pathfindR using Docker image](https://github.com/egeulgen/pathfindR/wiki/How-to-run-pathfindR-using-Docker-image)
