@@ -18,6 +18,16 @@ where
 
 <img src="https://latex.codecogs.com/gif.latex?%5Cbar%7Be%7D_g" title="\bar{e}_g"> is the mean of all values for gene <img src="https://latex.codecogs.com/gif.latex?g" title="g"> in <img src="https://latex.codecogs.com/gif.latex?E" title="E"> and <img src="https://latex.codecogs.com/gif.latex?s_g" title="s_g"> is the standard deviation of all values for gene <img src="https://latex.codecogs.com/gif.latex?g" title="g"> in <img src="https://latex.codecogs.com/gif.latex?E" title="E">
 
+Note that this is simply standardization of the experiment values of each gene (subtracting the mean and dividing by the standard deviation to obtain a mean of 0 and the standard deviation of 1) so that we achieve comparable scores when we later agglomerate these values for each term.
+
+Defining <img src="https://latex.codecogs.com/gif.latex?T" title="T"> to be a set of terms (where each <img src="https://latex.codecogs.com/gif.latex?t%20%3D%20%5C%7Bg_x%2C%20g_y%2C%20...%2C%20g_z%5C%7D" title="t = \{g_x, g_y, ..., g_z\}">), we finally define the agglomerated term scores matrix <img src="https://latex.codecogs.com/gif.latex?TS" title="TS"> (where rows correspond to genes and columns corresponds to samples s.t. the matrix has size <img src="https://latex.codecogs.com/gif.latex?%7CT%7C%20%5Ctimes%20n" title=" |T| \times n">) as:
+
+<img src="https://latex.codecogs.com/gif.latex?TS_%7Bts%7D%20%3D%20%5Cfrac%7B1%7D%7B%7Ct%7C%7D%5Csum_%7Bg%20%5Cin%20t%7D%20GS_%7Bgs%7D" title="TS_{ts} = \frac{1}{|t|}\sum_{g \in t} GS_{gs}">,
+
+where 
+<img src="https://latex.codecogs.com/gif.latex?t%20%5Cin%20T" title="t\inT"> and <img src="https://latex.codecogs.com/gif.latex?s%20%5Cin%20S" title="s\inS">
+
+
 
 ![Agglomerated Scores for all Enriched Terms per Sample](https://github.com/egeulgen/pathfindR/blob/master/vignettes/score_hmap.png?raw=true "Scoring per Sample")
 
