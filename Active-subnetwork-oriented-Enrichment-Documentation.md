@@ -2,7 +2,7 @@
 
 ![pathfindR - Active-subnetwork-oriented Enrichment Workflow](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pathfindr.png?raw=true "PathfindR Active-subnetwork-oriented Enrichment Workflow")
 
-`pathfindR` proposes to leverage information from a PIN to identify distinct active subnetworks and then perform pathway enrichment analyses on these subnetworks. As illustrated above, mapping the input genes with the associated p values onto the PIN (after processing the input), active subnetwork search is performed. The resulting active subnetworks are then filtered based on their scores and the number of significant genes they contain. These filtered list of active subnetworks are then used for enrichment analyses, i.e. using the genes in each of the active subnetworks, the significantly enriched terms (pathways/gene sets) are identified. Enriched terms with adjusted p values larger than the given threshold are discarded and the lowest adjusted p value (over all active subnetworks) for each term is kept. This process of `active subnetwork search + enrichment analyses` is repeated for a selected number of iterations, performed in parallel. Over all iterations, the lowest and the highest adjusted-p values, as well as number of occurrences over all iterations are reported for each significantly enriched term in the result data frame. An HTML report containing the results is also provided.
+`pathfindR` proposes to leverage information from a PIN to identify distinct active subnetworks and then perform pathway enrichment analyses on these subnetworks. As illustrated above, mapping the input genes with the associated p values onto the PIN (after processing the input), active subnetwork search is performed. The resulting active subnetworks are then filtered based on their scores and the number of significant genes they contain. These filtered list of active subnetworks are then used for enrichment analyses, i.e. using the genes in each of the active subnetworks, the significantly enriched terms (biological pathways, gene ontology terms, transcription factor target genes, miRNA target genes etc.) are identified. Enriched terms with adjusted p values larger than the given threshold are discarded and the lowest adjusted p value (over all active subnetworks) for each term is kept. This process of `active subnetwork search + enrichment analyses` is repeated for a selected number of iterations, performed in parallel. Over all iterations, the lowest and the highest adjusted-p values, as well as number of occurrences over all iterations are reported for each significantly enriched term in the result data frame. An HTML report containing the results is also provided.
 
 While it is possible for the user to perform these steps manually, for convenience, we provide  the wrapper function `run_pathfindR()` to be used for the active-subnetwork-oriented enrichment analysis.
 
@@ -15,6 +15,8 @@ result <- run_pathfindR(input_df)
 ```
 
 For a detailed description on all arguments of `run_pathfindR()`, see the next section.
+
+***
 
 # All arguments of run_pathfindR()
 
@@ -30,53 +32,30 @@ For a detailed description on all arguments of `run_pathfindR()`, see the next s
 ## Active-subnetwork-search-related Arguments
 
 - __`pin_name_path`:__ Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "GeneMania", "IntAct", "KEGG"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid". The PIN is used for both active subnetwork identification and enrichment analyses (i.e. all of the genes in the PIN are used as background genes in ORAs)
-- __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (default: GR)
+- __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (default: GR). Also see [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm. 
 - __`score_quan_thr`:__	Active subnetwork score quantile threshold used in filtering active subnetworks (Default = 0.80)
 - __`sig_gene_thr`:__ Threshold for minimum number of significant genes used in filtering active subnetworks (Default = 10)
 - __`silent_option`:__ Boolean value indicating whether to print the messages to the console (FALSE) or print to a file (TRUE) during active subnetwork search (default = TRUE). This argument was added because during parallel runs, the console messages get mixed up.
 
-
 ### Greedy Search Arguments
-grMaxDepth	
-Sets max depth in greedy search, 0 for no limit (Default = 1)
+- __`grMaxDepth`:__ Sets max depth in greedy search, 0 for no limit (default = 1)
+- __`grSearchDepth`:__ Search depth in greedy search (default = 1)
+- __`grOverlap`:__ Overlap threshold for results of greedy search (Default = 0.5)
+- __`grSubNum`:__ Number of subnetworks to be presented in the results (Default = 1000)
 
-grSearchDepth	
-Search depth in greedy search (Default = 1)
-
-grOverlap	
-Overlap threshold for results of greedy search (Default = 0.5)
-
-grSubNum	
-Number of subnetworks to be presented in the results (Default = 1000)
-
-
-- __`use_all_positives`:__
+### Simulated Annealing Arguments
+- __`use_all_positives`:__ if TRUE: In SA, initializes candidate solution with all positive nodes. (default = FALSE)
+- __`saTemp0`:__ Initial temperature for SA (Default = 1.0)
+- __`saTemp1`:__ Final temperature for SA (Default = 0.01)
+- __`saIter`:__	Iteration number for SA (Default = 10000)
 	
-if TRUE: in GA, adds an individual with all positive nodes. In SA, initializes candidate solution with all positive nodes. (Default = FALSE)
-
-saTemp0	
-Initial temperature for SA (Default = 1.0)
-
-saTemp1	
-Final temperature for SA (Default = 0.01)
-
-saIter	
-Iteration number for SA (Default = 10000)
-
-gaPop	
-Population size for GA (Default = 400)
-
-gaIter	
-Iteration number for GA (Default = 200)
-
-gaThread	
-Number of threads to be used in GA (Default = 5)
-
-gaMut	
-For GA, applies mutation with given mutation rate (Default = 0, i.e. mutation off)
-
-
-
+### Genetic algorithm Arguments
+- __`use_all_positives`:__ if TRUE: in GA, adds an individual with all positive nodes. (default = FALSE)
+- __`gaPop`:__ Population size for GA (Default = 400)
+- __`gaIter`:__	Iteration number for GA (Default = 200)
+- __`gaThread`:__ Number of threads to be used in GA (Default = 5)
+- __`gaCrossover`:__ Applies crossover with the given probability in GA (default = 1, i.e. always perform crossover)
+- __`gaMut`:__ Applies mutation with given mutation rate in GA (default = 0, i.e. mutation off)
 
 ## Enrichment-related Arguments
 
@@ -88,135 +67,92 @@ For GA, applies mutation with given mutation rate (Default = 0, i.e. mutation of
 - __`adj_method`:__ Correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni', see ?p.adjust)
 - __`enrichment_threshold`:__ Adjusted-p value threshold used when filtering enrichment results
 
-list_active_snw_genes	
-boolean value indicating whether or not to report the non-DEG active subnetwork genes for the active subnetwork which was enriched for the given term with the lowest p value (default = FALSE)
+## Arguments for Multiple Iterations of Active Subnetwork Search + Enrichment Analyses
 
+- __`iterations`:__ Number of iterations for active subnetwork search and enrichment analyses (Default = 10. Gets set to 1 for Genetic Algorithm)
+- __`n_processes`:__ Optional argument for specifying the number of processes used by foreach. If not specified, the function determines this automatically (Default == NULL. Gets set to 1 for Genetic Algorithm)
+- __`list_active_snw_genes`:__ Boolean value indicating whether or not to report the non-DEG active subnetwork genes for the active subnetwork which was enriched for the given term with the lowest p value (default = FALSE)
 
+## Arguments for Visualization etc.
 
-visualize_enriched_terms	
-Boolean value to indicate whether or not to create diagrams for enriched terms (default = TRUE)
+- __`visualize_enriched_terms`:__ Boolean value to indicate whether or not to create diagrams for enriched terms (default = TRUE)
+- __`plot_enrichment_chart`:__ Boolean value. If TRUE, a bubble chart displaying the enrichment results is plotted (default = TRUE)
+- __`output_dir`:__ the directory to be created where the output and intermediate files are saved (default = "pathfindR_Results")
 
-iterations	
-number of iterations for active subnetwork search and enrichment analyses (Default = 10. Gets set to 1 for Genetic Algorithm)
+***
 
-n_processes	
-optional argument for specifying the number of processes used by foreach. If not specified, the function determines this automatically (Default == NULL. Gets set to 1 for Genetic Algorithm)
+# Specifying the Output Directory
 
-bubble	
-boolean value. If TRUE, a bubble chart displaying the enrichment results is plotted. (default = TRUE)
-
-output_dir	
-the directory to be created where the output and intermediate files are saved (default: "pathfindR_Results")
-
-
-
-# Specifying the output directory
-By default, the result HTML files (and intermediate files) are saved in "pathfindR_results" under the current working directory. The user can specify the output directory by changing the argument `output_dir`:
-```r
-result <- run_pathfindR(input, output = "new_directory")
-```
-# Specifying the number of processes explicitly
-The function `run_pathfindR` determines the number processes the number of processes used by foreach automatically but this can be specified explicitly as well using the parameter `n_processes`:
-```r
-result <- run_pathfindR(input, n_processes = 2)
-```
-
-# Changing the Gene Sets Used for Enrichment Analysis
-The gene sets to be used for enrichment analysis can be specified using the parameter `gene_sets`. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-BP", "GO-CC" and "GO-MF". If any option other than "KEGG" is chosen, visualization of pathways are not performed.
-```r
-result <- run_pathfindR(input, gene_sets = "BioCarta")
-```
-
-# Changing The Protein-protein Interaction Network Used for Active Subnetwork Search
-The PIN to be used for active subnetwork search can be specified using the parameter `pin_name_path`. The PIN can be one of "Biogrid", "GeneMania", "IntAct" or "KEGG" or a user-defined SIF file (must provide "path/to/PIN.sif"). If "path/to/PIN.sif", the file must comply with the SIF specifications.
-```r
-result <- run_pathfindR(input, pin_name_path = "GeneMania")
-result <- run_pathfindR(input, pin_name_path = "path\to\my\SIF\file")
-```
-
-# Reporting the non-DEG active subnetwork genes
-By default, the argument `list_active_snw_genes` is set to `FALSE`. If `list_active_snw_genes` is set to `TRUE`, `run_pathfindR` reports the non-DEG active subnetwork genes in the output data frame within the column `non_DEG_Active_Snw_Genes`.
+By default, `run_pathfindR()` creates a directory named `"pathfindR_Results"` under the current working directory for writing the output files. To change the output directory, use `output_dir`:
 
 ```r
-result <- run_pathfindR(input, list_active_snw_genes = TRUE)
+output_df <- run_pathfindR(input_df, output_dir = "this_is_my_output_directory")
 ```
 
-# Using the Greedy Active Subnetwork Search
-As stated above the default value of `search_method` in `run_pathfindR` is "GR".
+This creates `"this_is_my_output_directory"` under the current working directory. In essence, this argument is treated as a path so it can be used to create the output directory anwyhere. For example, to create the directory `"my_dir"` under `"~/Desktop"` and run the analysis there, you may run:
 
-To change the maximum depth, change `grMaxDepth` (default = 1). Set this to 0 for no limit:
 ```r
-result <- run_pathfindR(input, grMaxDepth = 0)
+output_df <- run_pathfindR(input_df, output_dir = "~/Desktop/my_dir")
 ```
 
-To change the search depth, change `grSearchDepth` (default = 1):
+> Note: If the output directory (e.g. `"my_dir"`) already exists, `run_pathfindR()` creates and works under `"my_dir(1)"`. If that exists also exists, it creates `"my_dir(2)"` and so on. This was intentionally implemented so that any previous pathfindR results are not overwritten.
+
+***
+
+# Changing the Gene Sets Used for Enrichment Analyses
+
+The active-subnetwork-oriented enrichment analyses can be performed on any gene sets (biological pathways, gene ontology terms, transcription factor target genes, miRNA target genes etc.). The available gene sets in pathfindR are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC" and "GO-MF" (all for Homo sapiens). For changing the default gene sets for enrichment analysis (hsa KEGG pathways), use the argument `gene_sets`:
+
 ```r
-result <- run_pathfindR(input, grSearchDepth = 2)
+output_df <- run_pathfindR(input_df, gene_sets = "GO-MF")
 ```
 
-To change the overlap threshold for results of greedy search, change `grOverlap` (default = 0.5):
+By default, `run_pathfindR()` filters the gene sets by including only the terms containing at least 10 and at most 300 genes. To change the default behaviour, you may change `min_gset_size` and `max_gset_size`:
+
 ```r
-result <- run_pathfindR(input, grOverlap = 0.6)
+## Including more terms for enrichment analysis
+output_df <- run_pathfindR(input_df, 
+                           gene_sets = "GO-MF",
+                           min_gset_size = 5,
+                           max_gset_size = 500)
 ```
 
-To change the number of subnetworks to be presented in the results by greedy search, change `grSubNum` (default = 1000):
+> Note that increasing the number of terms for enrichment analysis will result in significantly longer run time.
+
+If the user prefers to use another gene set source, the `gene_sets` argument should be set to `"Custom"` and the custom gene sets (list) and the custom gene set descriptions (named vector) should be supplied via the arguments `custom_genes` and `custom_descriptions`, respectively.
+
+***
+
+# Filtering Enriched Terms by Adjusted-p Values
+
+By default, `run_pathfindR()` adjusts the enrichment p values via the "bonferroni" method and filters the enriched terms by adjusted-p value < 0.05. To change this adjustment method and the threshold, set `adj_method` and `enrichment_threshold`, respectively:
+
 ```r
-result <- run_pathfindR(input, grSubNum = 1500)
+output_df <- run_pathfindR(input_df, 
+                           adj_method = "fdr",
+                           enrichment_threshold = 0.01)
 ```
 
-# Using the Simulated Annealing Active Subnetwork Search
-To run using the Simulated Annealing Active Subnetwork Search (SA) with the default parameters, run the following command:
+***
+
+# Changing the Protein-protein Interaction Network
+
+For the active subnetwork search process, a protein-protein interaction network (PIN) is used. `run_pathfindR()` maps the input genes onto this PIN and identifies active subnetworks which are then be used for enrichment analyses. To change the default PIN ("Biogrid"), use the `pin_name_path` argument:
+
 ```r
-result <- run_pathfindR(input, search_method = "SA")
+output_df <- run_pathfindR(input_df, pin_name_path = "IntAct")
 ```
 
-To initialize the candidate solution with all positive nodes, change `use_all_positives` (default = FALSE):
+The `pin_name_path` argument can be one of "Biogrid", "GeneMania", "IntAct", "KEGG" or it can be the path to a custom PIN file provided by the user.
+
 ```r
-result <- run_pathfindR(input, search_method = "SA", use_all_positives = TRUE)
+# to use an external PIN of your choice
+output_df <- run_pathfindR(input_df, pin_name_path = "/path/to/myPIN.sif")
 ```
 
-To change the initial (`saTemp0`, default = 1.0) and final (`saTemp1`, default = 0.01) temperatures:
-```r
-result <- run_pathfindR(input, search_method = "SA", = 2.0, saTemp1 = 0.02)
-```
+> NOTE: the PIN is also used for generating the background genes (in this case, all unique genes in the PIN) during hypergeometric-distribution-based tests in enrichment analyses. Therefore, a large PIN will generally result in better results.
 
-To change the iteration number of each SA run (`saIter`, default = 10000):
-```r
-result <- run_pathfindR(input, search_method = "SA", saIter = 5000)
-```
-
-# Using the Genetic Algorithm Active Subnetwork Search
-Because "GA" is time-exhaustive, if it is chosen, `iterations` gets set to 1.
-
-To run using the Genetic Algorithm Active Subnetwork Search (GA) with the default parameters, run the following command:
-```r
-result <- run_pathfindR(input, search_method = "GA")
-```
-
-To add an individual with all positive nodes, change `use_all_positives` (default = FALSE):
-```r
-result <- run_pathfindR(input, search_method = "GA", use_all_positives = TRUE)
-```
-
-To change the population size, change `gaPop` (default = 400):
-```r
-result <- run_pathfindR(input, search_method = "GA", gaPop = 250)
-```
-
-To change the iteration number of the GA run, change `gaIter` (default = 10000):
-```r
-result <- run_pathfindR(input, search_method = "GA", gaIter = 5000)
-```
-
-To change the number of threads used in GA, change `gaThread` (default = 5):
-```r
-result <- run_pathfindR(input, search_method = "GA", gaThread = 2)
-```
-
-To turn on and set the mutation rate, change `gaMut` (default = 0)
-```r
-result <- run_pathfindR(input, search_method = "GA", gaMut = 0.05)
-```
+***
 
 # Selecting the Active Subnetwork Search Algorithm
 
@@ -233,3 +169,5 @@ In pathfindR, we use multiple subnetworks obtained via the chosen active subnetw
 <sup>1</sup> Gwinner F, Boulday G, Vandiedonck C, et al. Network-based analysis of omics data: the LEAN method. Bioinformatics. 2017;33(5):701-709.
 
 <sup>2</sup> Nikolayeva I, Guitart pla O, Schwikowski B. Network module identification-A widespread theoretical bias and best practices. Methods. 2018;132:19-25.
+
+***
