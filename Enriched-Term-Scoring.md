@@ -45,7 +45,7 @@ If a vector of cases are provided, the heat map is faceted by cases and controls
 case_vec <- c("Case1", "Case2", "Case3", "Case4", 
            "Case5", "Case6", "Case7", "Case8")
 
-## Calculate pathway scores and plot heat map split by cases and controls
+## Calculate agglomerated term scores and plot heat map split by cases and controls
 score_matrix <- calculate_scores(enrichment_table = result,
                                  exp_mat = expression_mat,
                                  cases = case_vec)
