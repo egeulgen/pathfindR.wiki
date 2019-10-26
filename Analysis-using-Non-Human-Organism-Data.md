@@ -13,18 +13,21 @@ After obtaining and processing these data, the user can run `pathfindR` using cu
 # Preparation of Necessary Data
 
 ## Organism-specific PIN data
-We recommend obtaining the organism-specific PIN from [BioGRID](https://downloads.thebiogrid.org/BioGRID). Under "Current-Release", download `BIOGRID-ORGANISM-X.X.X.tab2.zip`. This contains PIN data for a large number of organisms. The data the user needs is named as `BIOGRID-ORGANISM-YOUR_ORGANISM-X.X.X.tab.txt` (e.g. BIOGRID-ORGANISM-Mus_musculus-3.5.169.tab.txt).
 
-Regardless of the resource, the raw PIN should be processed to a SIF file. The first lines of an example SIF file is provided below:
+We recommend obtaining the organism-specific protein-protein interaction network (PIN) from [STRING](https://stringdb-static.org/cgi/download.pl). You may choose the organism of your choice and find the PIN on the downloads page with the description "protein network data (scored links between proteins)". When processing, we recommend filtering the interactions using a link score threshold (e.g. 400).
 
-```
-MAP2K4	pp	FLNC
-MYPN	pp	ACTN2
-ACVR1	pp	FNTA
-GATA2	pp	PML
-RPA2	pp	STAT3
-ARF1	pp	GGA3
-```
+Alternatively, you obtain the organism-specific PIN from [BioGRID](https://downloads.thebiogrid.org/BioGRID). Under "Current-Release", download `BIOGRID-ORGANISM-X.X.X.tab2.zip`. This contains PIN data for a large number of organisms. The data the user needs is named as `BIOGRID-ORGANISM-YOUR_ORGANISM-X.X.X.tab.txt` (e.g. BIOGRID-ORGANISM-Mus_musculus-3.5.169.tab.txt).
+
+Regardless of the resource, the raw PIN data should be processed to a SIF file, each interactor should be specified with their gene symbols. The first 6 interactions from an example SIF file is provided below:
+
+|         |   |        |
+|:--------|:--|:-------|
+|C2cd2    |pp |Ints2   |
+|Apob     |pp |Gpt     |
+|B4galnt1 |pp |Mettl1  |
+|Ak5      |pp |Pde3b   |
+|Espn     |pp |St8sia2 |
+|Klhl31   |pp |Mss51   |
 
 Notice there are no headers and each line contains an interaction in the form `GeneA pp GeneB`, separated by tab.
 
