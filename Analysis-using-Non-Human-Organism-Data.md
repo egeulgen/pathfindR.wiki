@@ -45,10 +45,10 @@ kegg_ids <- sub("path:", "", names(mmu_kegg_descriptions))
 # Obtain and parse genes per each pathway
 mmu_kegg_genes <- sapply(kegg_ids, function(pwid){
   pw <- keggGet(pwid)
-  pw <- pw[[1]]$GENE[c(FALSE, TRUE)] ## get gene symbols, not descriptions
-  pw <- sub(";.+", "", pw) ## discard any remaining description
-  pw <- pw[grep("^[A-Za-z0-9_-]+(\\@)?$", pw)] ## remove mistaken lines that cannot be gene symbols
-  pw <- unique(toupper(pw)) ## turn to upper case and keep unique symbols
+  pw <- pw[[1]]$GENE[c(FALSE, TRUE)] # get gene symbols, not descriptions
+  pw <- sub(";.+", "", pw) # discard any remaining description
+  pw <- pw[grep("^[A-Za-z0-9_-]+(\\@)?$", pw)] # remove mistaken lines that cannot be gene symbols
+  pw <- unique(pw) # keep unique symbols
   pw
 })
 
