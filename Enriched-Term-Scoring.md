@@ -11,7 +11,7 @@ We therefore denote the experiment matrix as <img src="https://latex.codecogs.co
 
 Next, we define the gene score matrix <img src="https://latex.codecogs.com/gif.latex?GS" title="GS"> (also a matrix of size <img src="https://latex.codecogs.com/gif.latex?m%20%5Ctimes%20n" title="m \times n">) as:
 
-<img src="https://latex.codecogs.com/gif.latex?GS_%7Bg%2Cs%7D%20%3D%20%5Cfrac%7B%28E_%7Bg%2Cs%7D%20-%20%5Cbar%7Be%7D_g%29%20%7D%7Bs_g%7D" title="GS_{g,s} = \frac{(E_{g,s} - \bar{e}_g) }{s_g}" /> ,
+<img src="https://latex.codecogs.com/gif.latex?GS_%7Bgs%7D%20%3D%20%5Cfrac%7B%28E_%7Bgs%7D%20-%20%5Cbar%7Be%7D_g%29%20%7D%7Bs_g%7D" title="GS_{gs} = \frac{(E_{gs} - \bar{e}_g) }{s_g}" /> ,
 
 where 
 <img src="https://latex.codecogs.com/gif.latex?g%20%5Cin%20G" title="g\inG">, <img src="https://latex.codecogs.com/gif.latex?s%20%5Cin%20S" title="s\inS">, 
