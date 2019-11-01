@@ -1,4 +1,4 @@
-The function `calculate_scores()` can be used to calculate the aggregated term scores per sample. For instance, this may allow the user to individually examine the scores and infer whether a biological process (designated by the term) is activated or repressed in a given sample.
+The function `score_terms()` can be used to calculate the aggregated term scores per sample. For instance, this may allow the user to individually examine the scores and infer whether a biological process (designated by the term) is activated or repressed in a given sample.
 
 # Conceptual Background
 
@@ -36,7 +36,7 @@ This is simply the average standardized "gene score" per each term per sample.
 
 Basic usage:
 ```r
-score_matrix <- calculate_scores(enrichment_table, expression_mat)
+score_matrix <- score_terms(enrichment_table, expression_mat)
 ```
 
 If a vector of cases are provided, the heat map is faceted by cases and controls:
@@ -46,24 +46,24 @@ case_vec <- c("Case1", "Case2", "Case3", "Case4",
            "Case5", "Case6", "Case7", "Case8")
 
 ## Calculate agglomerated term scores and plot heat map split by cases and controls
-score_matrix <- calculate_scores(enrichment_table = result,
-                                 exp_mat = expression_mat,
-                                 cases = case_vec)
+score_matrix <- score_terms(enrichment_table = result,
+                            exp_mat = expression_mat,
+                            cases = case_vec)
 ```
 
 If you wish not to plot the heat map:
 
 ```r
-score_matrix <- calculate_scores(enrichment_table = result,
-                                 exp_mat = expression_mat, 
-                                 plot_hmap = FALSE)
+score_matrix <- score_terms(enrichment_table = result,
+                            exp_mat = expression_mat, 
+                            plot_hmap = FALSE)
 ```
 
 
 If you wish to use term descriptions (instead of names by default):
 
 ```r
-score_matrix <- calculate_scores(enrichment_table = result,
-                                 exp_mat = expression_mat,
-                                 use_description = TRUE)
+score_matrix <- score_terms(enrichment_table = result,
+                            exp_mat = expression_mat,
+                            use_description = TRUE)
 ```
