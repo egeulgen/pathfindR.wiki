@@ -46,7 +46,7 @@ The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 - __`pin_name_path`:__ Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "GeneMania", "IntAct", "KEGG"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid". The PIN is used for both active subnetwork identification and enrichment analyses (i.e. all of the genes in the PIN are used as background genes in ORAs)
 - __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (default: GR). Also see [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm. 
 - __`score_quan_thr`:__	Active subnetwork score quantile threshold used in filtering active subnetworks (Default = 0.80)
-- __`sig_gene_thr`:__ Threshold for minimum number of significant genes used in filtering active subnetworks (Default = 10)
+- __`sig_gene_thr`:__ Threshold for the minimum proportion of significant genes used in filtering active subnetworks (Default = 0.02)
 - __`silent_option`:__ Boolean value indicating whether to print the messages to the console (FALSE) or print to a file (TRUE) during active subnetwork search (default = TRUE). This argument was added because during parallel runs, the console messages get mixed up.
 
 ### Greedy Search Arguments
