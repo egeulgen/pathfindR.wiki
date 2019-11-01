@@ -4,7 +4,7 @@ pathfindR is a tool for active-subnetwork-oriented gene set enrichment analysis.
 
 pathfindR also offers functionalities to cluster the enriched terms and identify representative terms in each cluster, to score the enriched terms per sample and to visualize analysis results.
 
-The enrichment, clustering and other methods implemented in pathfindR are described in detail in Ulgen E, Ozisik O, Sezerman OU. 2019. pathfindR: An R Package for Comprehensive Identification of Enriched Pathways in Omics Data Through Active Subnetworks. Front. Genet. <doi:10.3389/fgene.2019.00858>.
+The enrichment, clustering and other methods implemented in pathfindR are described in detail in Ulgen E, Ozisik O, Sezerman OU. 2019. pathfindR: An R Package for Comprehensive Identification of Enriched Pathways in Omics Data Through Active Subnetworks. Front. Genet. [doi:10.3389/fgene.2019.00858](doi:10.3389/fgene.2019.00858).
 
 ## Pages
 * [Installation](https://github.com/egeulgen/pathfindR/wiki/Installation)
