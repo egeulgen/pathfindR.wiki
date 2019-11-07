@@ -1,10 +1,11 @@
 # Important Notes
 ## Bioconductor Packages
-pathfindR imports/depends on the following Bioconductor packages: `pathview`, `AnnotationDbi` and `org.Hs.eg.db`. You may need to install these via:
+pathfindR depends on the following Bioconductor packages to function properly: `KEGGREST`, `KEGGgraph`, `AnnotationDbi` and `org.Hs.eg.db`. You may need to install these via:
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
-BiocManager::install("pathview")
+BiocManager::install("KEGGREST")
+BiocManager::install("KEGGgraph")
 BiocManager::install("AnnotationDbi")
 BiocManager::install("org.Hs.eg.db")
 ```
