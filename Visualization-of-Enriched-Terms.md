@@ -9,7 +9,7 @@ The required inputs are:
 
 Depending on the argument hsa_KEGG, creates visualization of interactions of genes involved in the list of enriched terms in result_df and saves them in the folder "term_visualizations" under the current working directory.
 
-For `hsa_KEGG == TRUE`, KEGG human pathway diagrams are created (using `pathview`), affected nodes colored by up/down regulation status.
+For `hsa_KEGG == TRUE`, KEGG human pathway diagrams are created, affected nodes colored by up/down regulation status.
 
 For `hsa_KEGG == FALSE`, interactions of affected genes are determined (via a shortest-path algorithm) and are visualized (colored by change status) using `igraph`.
 
