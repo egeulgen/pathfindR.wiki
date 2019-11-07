@@ -13,7 +13,6 @@ The enrichment, clustering and other methods implemented in pathfindR are descri
 * [Frequently encountered issues](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues)
     * [Did not find any enriched terms!](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#did-not-find-any-enriched-terms)
     * [Error in { : task 1 failed - "cannot open the connection"](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#error-in---task-1-failed---cannot-open-the-connection)
-    * ['gene.idtype.bods' not found](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues#geneidtypebods-not-found)
 * [Active-subnetwork-oriented Enrichment Documentation](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation)
     * [Overview](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#overview-of-active-subnetwork-oriented-enrichment-analysis)
     * [All Arguments of `run_pathfindR()`](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#all-arguments-of-run_pathfindr)
