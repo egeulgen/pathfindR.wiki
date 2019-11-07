@@ -1,3 +1,20 @@
+## Did not find any enriched terms!
+
+When performing `pathfindR` analysis, the user may receive the following warning and receive an empty output data frame:
+
+```r
+Did not find any enriched terms!
+```
+
+This usually happens because the number of significant input genes are low (hard to set a size). Possible solutions to overcome this issue (Be aware that these will possibly increase the number of false positive enriched terms):
+
+1. **Change your input gene p value threshold** If you're supplying the whole list of DE/DM/etc. results (i.e. without filtering), you can change the `p_val_threshold` argument of `run_pathfindR()` (default = 0.05).
+1. **Change the `enrichment_threshold`** this argument sets the threshold used when filtering individual iterations' enrichment results (default = 0.05)
+1. **Change the `adj_method` argument** `adj_method` specifies the correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni')
+1. **Change one or both of the subnetwork filtering arguments: `score_quan_thr` or `sig_gene_thr`** The first is the quantile threshold for filtering active subnetworks using their scores (default 0.80, i.e. the 80th percentile). The latter argument (`sig_gene_thr`) is the threshold for the minimum proportion of significant genes in a subnetwork (Default = 0.02). Lowering these values will result in less stringent filtering of the active subnetworks, and will therefore result in a higher number of enriched terms (at the possible cost of increasing false positive results).
+
+***
+
 ## Error in { : task 1 failed - "cannot open the connection"
 
 The multiple iterations of `run_pathfindR()` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (as performed within `run_pathfindR()` multiple times in parallel) using the script below:
@@ -22,22 +39,5 @@ enrichment_res <- enrichment_analyses(snws = active_snws,
                                       genes_by_term = kegg_genes,
                                       term_descriptions = kegg_descriptions)
 ```
-
-***
-
-## Did not find any enriched terms!
-
-When performing `pathfindR` analysis, the user may receive the following warning and receive an empty output data frame:
-
-```r
-Did not find any enriched terms!
-```
-
-This usually happens because the number of significant input genes are low (hard to set a size). Possible solutions to overcome this issue (Be aware that these will possibly increase the number of false positive enriched terms):
-
-1. **Change your input gene p value threshold** If you're supplying the whole list of DE/DM/etc. results (i.e. without filtering), you can change the `p_val_threshold` argument of `run_pathfindR()` (default = 0.05).
-1. **Change the `enrichment_threshold`** this argument sets the threshold used when filtering individual iterations' enrichment results (default = 0.05)
-1. **Change the `adj_method` argument** `adj_method` specifies the correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni')
-1. **Change one or both of the subnetwork filtering arguments: `score_quan_thr` or `sig_gene_thr`** The first is the quantile threshold for filtering active subnetworks using their scores (default 0.80, i.e. the 80th percentile). The latter argument (`sig_gene_thr`) is the threshold for the minimum proportion of significant genes in a subnetwork (Default = 0.02). Lowering these values will result in less stringent filtering of the active subnetworks, and will therefore result in a higher number of enriched terms (at the possible cost of increasing false positive results).
 
 ***
