@@ -1,24 +1,3 @@
-## 'gene.idtype.bods' not found
-When performing `pathfindR` analysis using the KEGG gene set, users frequently encountered the following error during `## Annotating involved genes and visualizing terms`:
-``` r
-Error in gene.idtype %in% gene.idtype.bods[[species]] : 
-  object 'gene.idtype.bods' not found
-```
-
-This is an issue with the package `pathview` that `pathfindR` depends on for (hsa) KEGG pathway visualization. It might happen because you clear your workspace and the objects used by `pathview` are cleared as well and not reloaded (as this happens on the first time that package is loaded). Two possible solutions:
-
-1- Close R/RStudio and re-open
-
-2- Unload and reload `pathview`. For this:
-
-``` r
-detach("package:pathfindR", unload=TRUE)
-detach("package:pathview", unload=TRUE)
-library(pathfindR) 
-```
-
-***
-
 ## Error in { : task 1 failed - "cannot open the connection"
 
 The multiple iterations of `run_pathfindR()` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (as performed within `run_pathfindR()` multiple times in parallel) using the script below:
