@@ -21,11 +21,9 @@ The multiple iterations of `run_pathfindR()` are run in parallel using the packa
 
 ```r
 library(pathfindR)
-
-pin_path <- return_pin_path(pin_name_path = "Biogrid")
 processed_data <- input_processing(input = RA_input, 
                                  p_val_threshold = 0.05,
-                                 pin_path = pin_path,
+                                 pin_name_path = "Biogrid",
                                  convert2alias = TRUE)
 
 ###### Active Subnetwork Search - !!! This is most likely where the error occurs!!!
@@ -35,7 +33,7 @@ active_snws <- active_snw_search(processed_data, pin_path, snws_file = "subnetwo
 ###### Enrichment analysis 
 enrichment_res <- enrichment_analyses(snws = active_snws, 
                                       sig_genes_vec = input_processed$GENE,
-                                      pin_path = pin_path,
+                                      pin_name_path = "Biogrid",
                                       genes_by_term = kegg_genes,
                                       term_descriptions = kegg_descriptions)
 ```
