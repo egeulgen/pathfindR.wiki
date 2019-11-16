@@ -1,4 +1,4 @@
-# Straightforward Installation via `pak`
+# Installation via `pak`
 
 [pak](https://pak.r-lib.org/) installs R packages from CRAN, Bioconductor, GitHub, and local files and directories. It is fast, reliable and secure. Installation via `pak` is preferable given pathfindR's Bioconductor dependencies.
 
