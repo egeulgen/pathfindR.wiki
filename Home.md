@@ -8,6 +8,7 @@ The enrichment, clustering and other methods implemented in pathfindR are descri
 
 ## Pages
 * [Installation](https://github.com/egeulgen/pathfindR/wiki/Installation)
+    * [Installation via `pak`](https://github.com/egeulgen/pathfindR/wiki/Installation#installation-via-pak)
     * [Important Notes](https://github.com/egeulgen/pathfindR/wiki/Installation#important-notes)
     * [Installation of pathfindR](https://github.com/egeulgen/pathfindR/wiki/Installation#installation-of-pathfindr)
 * [Frequently encountered issues](https://github.com/egeulgen/pathfindR/wiki/Frequently-encountered-issues)
