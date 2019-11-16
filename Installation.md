@@ -1,6 +1,16 @@
+# Straightforward Installation via `pak`
+
+[pak](https://pak.r-lib.org/) installs R packages from CRAN, Bioconductor, GitHub, and local files and directories. It is fast, reliable and secure. Installation via `pak` is preferable given pathfindR's Bioconductor dependencies.
+
+```r
+install.packages("pak") # if you have not installed "pak"
+pak::pkg_install("pathfindR")
+```
+
 # Important Notes
 ## Bioconductor Packages
 pathfindR depends on the following Bioconductor packages to function properly: `KEGGREST`, `KEGGgraph`, `AnnotationDbi` and `org.Hs.eg.db`. You may need to install these via:
+
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
@@ -20,8 +30,8 @@ install.packages("pathfindR")
 
 ## From GitHub (development):
 ```r
-install.packages("devtools") # if you have not installed "devtools" package
-devtools::install_github("egeulgen/pathfindR")
+install.packages("pak") # if you have not installed "pak"
+pak::pkg_install("egeulgen/pathfindR")
 ```
 
 ## From the command line (development):
@@ -31,12 +41,13 @@ R CMD INSTALL pathfindR
 ```
 
 ## Docker images
+
 ```bash
 # pull image for latest release
 docker pull egeulgen/pathfindr:latest
 
-# pull image for specific version (e.g. 1.3.0)
-docker pull egeulgen/pathfindr:1.3.0
+# pull image for specific version (e.g. 1.4.1)
+docker pull egeulgen/pathfindr:1.4.1
 
 # pull image for development version
 docker pull egeulgen/pathfindr:dev
