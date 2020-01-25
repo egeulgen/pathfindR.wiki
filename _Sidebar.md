@@ -19,6 +19,11 @@
     * [Heuristic Fuzzy Multiple-linkage Partitioning](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#heuristic-fuzzy-multiple-linkage-partitioning)
 * [Enriched Term Scoring](https://github.com/egeulgen/pathfindR/wiki/Enriched-Term-Scoring)
 * [Visualization of Enrichment Results](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results)
+    * [Bubble Chart of Enrichment Results
+](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results#bubble-chart-of-enrichment-results)
+    * [Term-Gene Heatmap](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results#term-gene-heatmap)
+    * [Term-Gene Graph](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results#term-gene-graph)
+    * [UpSet Plot of Enriched Terms](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results#upset-plot-of-enriched-terms)
 * [Visualization of Enriched Terms](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Terms)
 * [Analysis Using Custom Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Analysis-Using-Custom-Gene-Sets)
 * [Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Analysis-using-Non-Human-Organism-Data)
