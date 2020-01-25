@@ -43,7 +43,7 @@ The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 
 ## Active-subnetwork-search-related Arguments
 
-- __`pin_name_path`:__ Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "GeneMania", "IntAct", "KEGG"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid". The PIN is used for both active subnetwork identification and enrichment analyses (i.e. all of the genes in the PIN are used as background genes in ORAs)
+- __`pin_name_path`:__ Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "STRING", "GeneMania", "IntAct", "KEGG", "mmu_STRING"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid". The PIN is used for both active subnetwork identification and enrichment analyses (i.e. all of the genes in the PIN are used as background genes in ORAs)
 - __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (default: GR). Also see [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm. 
 - __`score_quan_thr`:__	Active subnetwork score quantile threshold used in filtering active subnetworks (Default = 0.80)
 - __`sig_gene_thr`:__ Threshold for the minimum proportion of significant genes used in filtering active subnetworks (Default = 0.02)
@@ -71,7 +71,7 @@ The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 
 ## Enrichment-related Arguments
 
-- __`gene_sets`:__ Name of the gene sets to be used for enrichment analysis. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC", "GO-MF" or "Custom". If "Custom", the arguments custom_genes and custom_descriptions must be specified. (default = "KEGG")	
+- __`gene_sets`:__ Name of the gene sets to be used for enrichment analysis. Available gene sets are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC", "GO-MF", "cell_markers", "mmu_KEGG" or "Custom". If "Custom", the arguments custom_genes and custom_descriptions must be specified. (default = "KEGG")	
 - __`min_gset_size`:__ Minimum number of genes a term must contain (default = 10)
 - __`max_gset_size`:__ Maximum number of genes a term must contain (default = 10)
 - __`custom_genes`:__ A list containing the genes involved in each custom term. Each element is a vector of gene symbols located in the given custom term. Names should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
@@ -101,7 +101,7 @@ By default, `run_pathfindR()` creates a directory named `"pathfindR_Results"` un
 output_df <- run_pathfindR(input_df, output_dir = "this_is_my_output_directory")
 ```
 
-This creates `"this_is_my_output_directory"` under the current working directory. In essence, this argument is treated as a path so it can be used to create the output directory anwyhere. For example, to create the directory `"my_dir"` under `"~/Desktop"` and run the analysis there, you may run:
+This creates `"this_is_my_output_directory"` under the current working directory. In essence, this argument is treated as a path so it can be used to create the output directory anywhere. For example, to create the directory `"my_dir"` under `"~/Desktop"` and run the analysis there, you may run:
 
 ```r
 output_df <- run_pathfindR(input_df, output_dir = "~/Desktop/my_dir")
