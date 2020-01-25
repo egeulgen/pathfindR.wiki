@@ -26,7 +26,7 @@ The enrichment, clustering and other methods implemented in pathfindR are descri
     * [Hierarchical Clustering](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#hierarchical-clustering)
     * [Heuristic Fuzzy Multiple-linkage Partitioning](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#heuristic-fuzzy-multiple-linkage-partitioning)
 * [Enriched Term Scoring](https://github.com/egeulgen/pathfindR/wiki/Enriched-Term-Scoring)
-* [Term-Gene Graph](https://github.com/egeulgen/pathfindR/wiki/Term-Gene-Graph)
+* [Visualization of Enrichment Results](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results)
 * [Visualization of Enriched Terms](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enriched-Terms)
 * [Analysis Using Custom Gene Sets](https://github.com/egeulgen/pathfindR/wiki/Analysis-Using-Custom-Gene-Sets)
 * [Analysis using Non-Human Organism Data](https://github.com/egeulgen/pathfindR/wiki/Analysis-using-Non-Human-Organism-Data)
