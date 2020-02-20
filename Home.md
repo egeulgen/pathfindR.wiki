@@ -1,4 +1,4 @@
-# Welcome to pathfindR's documentation!
+# Welcome to the pathfindR Wiki
 
 pathfindR is a tool for active-subnetwork-oriented gene set enrichment analysis. The main aim of the package is to identify active subnetworks in a protein-protein interaction network (PIN) using a user-provided list of genes and associated p values then performing enrichment analyses on the identified subnetworks, discovering enriched terms (i.e. pathways, ontologies, TF target gene sets etc.) that possibly underlie the phenotype of interest.
 
@@ -28,6 +28,7 @@ The enrichment, clustering and other methods implemented in pathfindR are descri
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
     * [Hierarchical Clustering](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#hierarchical-clustering)
     * [Heuristic Fuzzy Multiple-linkage Partitioning](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#heuristic-fuzzy-multiple-linkage-partitioning)
+* [Comparison of 2 pathfindR Results](https://github.com/egeulgen/pathfindR/wiki/Comparison-of-2-pathfindR-Results)
 * [Enriched Term Scoring](https://github.com/egeulgen/pathfindR/wiki/Enriched-Term-Scoring)
 * [Visualization of Enrichment Results](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results)
     * [Bubble Chart of Enrichment Results
