@@ -20,6 +20,7 @@
 * [Clustering Documentation](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation)
     * [Hierarchical Clustering](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#hierarchical-clustering)
     * [Heuristic Fuzzy Multiple-linkage Partitioning](https://github.com/egeulgen/pathfindR/wiki/Clustering-Documentation#heuristic-fuzzy-multiple-linkage-partitioning)
+* [Comparison of 2 pathfindR Results](https://github.com/egeulgen/pathfindR/wiki/Comparison-of-2-pathfindR-Results)
 * [Enriched Term Scoring](https://github.com/egeulgen/pathfindR/wiki/Enriched-Term-Scoring)
 * [Visualization of Enrichment Results](https://github.com/egeulgen/pathfindR/wiki/Visualization-of-Enrichment-Results)
     * [Bubble Chart of Enrichment Results
