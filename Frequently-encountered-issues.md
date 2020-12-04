@@ -17,7 +17,7 @@ This usually happens because the number of significant input genes are low (hard
 
 ## Error in { : task 1 failed - "cannot open the connection"
 
-The multiple iterations of `run_pathfindR()` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please perform the active subnetwork search and enrichment steps (as performed within `run_pathfindR()` multiple times in parallel) using the script below:
+The multiple iterations of `run_pathfindR()` are run in parallel using the package `foreach`. This error occurs when the connection to a parallel R session closes due to an error. To determine the exact error during the parallel processes (which is usually due to java installation issues), please manually perform the active subnetwork search and enrichment steps (as performed within `run_pathfindR()` multiple times in parallel) using the script below and report any issue to us [here](https://github.com/egeulgen/pathfindR/issues):
 
 ```r
 library(pathfindR)
@@ -27,7 +27,7 @@ processed_data <- input_processing(input = RA_input,
                                  convert2alias = TRUE)
 
 ###### Active Subnetwork Search - !!! This is most likely where the error occurs!!!
-## This will search for active subnetworks, return them as a list and write them under active_snw_search in the current working directory
+## This will search for active subnetworks, return them as a list and write them under "active_snw_search" in the current working directory
 active_snws <- active_snw_search(processed_data, pin_path, snws_file = "subnetworks", search_method = "GR")
 
 ###### Enrichment analysis 
