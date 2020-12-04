@@ -6,8 +6,8 @@ docker pull egeulgen/pathfindr:latest
 
 (in terminal) Start a container (using the -v argument tells Docker which local directory to map to the directory inside the container):
 ```bash
-local_dir=/path/to/local/directory/ #local directory
-container_dir=/path/to/dir/in/container/ #directory inside the container
+export local_dir=/path/to/local/directory/ #local directory
+export container_dir=/path/to/dir/in/container/ #directory inside the container
 
 docker run -it --rm -v $local_dir:$container_dir egeulgen/pathfindr:latest
 ```
