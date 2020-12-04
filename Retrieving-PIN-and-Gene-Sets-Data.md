@@ -2,7 +2,7 @@
 
 For retrieving the PIN file for an organism of your choice, you may use the function `get_pin_file()`. As of this version, the only source for PIN data is BioGRID.
 
-By default, the function downloads the PIN data from BioGRID and processes it, saves it in a temporary file and returns the path: 
+By default, the function downloads the PIN data from BioGRID and processes it, saves it in a temporary file, and returns the path: 
 
 ```r
 ## the default organism is "Homo_sapiens"
@@ -32,7 +32,7 @@ path_to_pin_file <- get_pin_file(org = "Mus_musculus", release = "3.5.179")
 
 # Get Gene Sets List
 
-To retrieve organism-specific gene sets list, you may use the function `get_gene_sets_list()`. The available sources for gene sets are "KEGG", "Reactome" and "MSigDB". The function retrieves the gene sets data from the source and processes it into a list of two objects used by pathfindR for active-subnetwork-oriented enrichment analysis:
+To retrieve organism-specific gene sets list, you may use the function `get_gene_sets_list()`. The available sources for gene sets are "KEGG", "Reactome", and "MSigDB". The function retrieves the gene sets data from the source and processes it into a list of two objects used by pathfindR for active-subnetwork-oriented enrichment analysis:
 1. **gene_sets** A list containing the genes involved in each gene set
 2. **descriptions** A named vector containing the descriptions for each gene set
 
