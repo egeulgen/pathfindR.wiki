@@ -2,11 +2,11 @@
 
 ![pathfindR - Active-subnetwork-oriented Enrichment Workflow](https://github.com/egeulgen/pathfindR/blob/master/vignettes/pathfindr.png?raw=true "PathfindR Active-subnetwork-oriented Enrichment Workflow")
 
-`pathfindR` proposes to leverage information from a PIN to identify distinct active subnetworks and then perform enrichment analyses on these subnetworks. As illustrated above, mapping the input genes with the associated p values onto the PIN (after processing the input), active subnetwork search is performed. The resulting active subnetworks are then filtered based on their scores and the number of significant genes they contain. These filtered list of active subnetworks are then used for enrichment analyses, i.e. using the genes in each of the active subnetworks, the significantly enriched terms (biological pathways, gene ontology terms, transcription factor target genes, miRNA target genes etc.) are identified. Enriched terms with adjusted p values larger than the given threshold are discarded and the lowest adjusted p value (over all active subnetworks) for each term is kept. This process of `active subnetwork search + enrichment analyses` is repeated for a selected number of iterations, performed in parallel. Over all iterations, the lowest and the highest adjusted-p values, as well as number of occurrences over all iterations are reported for each significantly enriched term in the result data frame. An HTML report containing the results is also provided.
+`pathfindR` proposes to leverage information from a PIN to identify distinct active subnetworks and then perform enrichment analyses on these subnetworks. As illustrated above, mapping the input genes with the associated p values onto the PIN (after processing the input), active subnetwork search is performed. The resulting active subnetworks are then filtered based on their scores and the number of significant genes they contain. These filtered lists of active subnetworks are then used for enrichment analyses, i.e., using the genes in each of the active subnetworks, the significantly enriched terms (biological pathways, gene ontology terms, transcription factor target genes, miRNA target genes, etc.) are identified. Enriched terms with adjusted p values larger than the given threshold are discarded, and the lowest adjusted p-value (among all active subnetworks) for each term is kept. This process of `active subnetwork search + enrichment analyses` is repeated for a selected number of iterations, performed in parallel. Over all iterations, the lowest and the highest adjusted-p values, as well as the number of occurrences over all iterations are reported for each significantly enriched term in the result data frame. An HTML report containing the results is also provided.
 
-While it is possible for the user to perform these steps manually, for convenience, we provide  the wrapper function `run_pathfindR()` to be used for the active-subnetwork-oriented enrichment analysis.
+While it is possible for the user to perform these steps manually, for convenience, we provide the wrapper function `run_pathfindR()` to be used for the active-subnetwork-oriented enrichment analysis.
 
-Using the gene symbols and the associated p values, `run_pathfindR()` filters the input data frame (i.e. only keeping genes with p <= `p_val_threshold`), identifies and filters active subnetworks, performs enrichment analyses on the filtered subnetworks and summarizes the enrichment results.
+Using the gene symbols and the associated p values, `run_pathfindR()` filters the input data frame (i.e. only keeping genes with p <= `p_val_threshold`), identifies and filters active subnetworks, performs enrichment analyses on the filtered subnetworks, and summarizes the enrichment results.
 
 To run with the default parameters, run the following command:
 
@@ -14,7 +14,7 @@ To run with the default parameters, run the following command:
 result <- run_pathfindR(input_df)
 ```
 
-For a detailed description on all arguments of `run_pathfindR()`, see the next section.
+For a detailed description of all arguments of `run_pathfindR()`, see the next section.
 
 The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 
@@ -22,10 +22,10 @@ The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 - __Term_Description:__ Description of the enriched term
 - __Fold_Enrichment:__ Fold enrichment value for the enriched term (Calculated using ONLY the input genes)
 - __occurrence:__ the number of iterations that the given term was found to enriched over all iterations
-- __lowest_p:__ the lowest adjusted-p value of the given term over all iterations
-- __highest_p:__ the highest adjusted-p value of the given term over all iterations
+- __lowest_p:__ the lowest adjusted p-value of the given term among all iterations
+- __highest_p:__ the highest adjusted p-value of the given term among all iterations
 - __non_Signif_Snw_Genes (OPTIONAL):__ the non-significant active subnetwork genes, comma-separated
-- __Up_regulated:__ the up-regulated genes (as determined by ‘change value' > 0, if the 'change column' was provided) in the input involved in the given term’s gene set, comma-separated. If change column not provided, all affected are listed here.
+- __Up_regulated:__ the up-regulated genes (as determined by ‘change value' > 0, if the 'change column' was provided) in the input involved in the given term’s gene set, comma-separated. If the change column was not provided, all affected are listed here.
 - __Down_regulated:__ the down-regulated genes (as determined by ‘change value' < 0, if the 'change column' was provided) in the input involved in the given term’s gene set, comma-separated
 
 ***
@@ -37,14 +37,14 @@ The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 - __`input`:__ the input data that pathfindR uses. The input must be a data frame with 3 (or 2) columns:
   - Gene Symbol: Gene symbols of genes of interest
   - Change value: Preferably log-fold-change for the given genes (OPTIONAL). (This is only used for visualization of input genes in enriched terms' gene sets)
-  - P value: (preferably adjusted) p value associated with the test (e.g. differential expression, differential methylation)
-- __`p_val_threshold`:__ the adjusted-p value threshold to use when filtering the input data frame. Must a numeric value between 0 and 1. (default = 0.05)
+  - P value: (preferably adjusted) p-value associated with the test (e.g. differential expression, differential methylation)
+- __`p_val_threshold`:__ the adjusted p-value threshold to use when filtering the input data frame. Must a numeric value between 0 and 1. (default = 0.05)
 - __`convert2alias`:__ boolean to indicate whether or not to convert gene symbols in the input that are not found in the PIN to an alias symbol found in the PIN (default = TRUE) IMPORTANT NOTE: the conversion uses human gene symbols/alias symbols.
 
 ## Active-subnetwork-search-related Arguments
 
 - __`pin_name_path`:__ Name of the chosen PIN or path/to/PIN.sif. If PIN name, must be one of c("Biogrid", "STRING", "GeneMania", "IntAct", "KEGG", "mmu_STRING"). If path/to/PIN.sif, the file must comply with the PIN specifications. Defaults to "Biogrid". The PIN is used for both active subnetwork identification and enrichment analyses (i.e. all of the genes in the PIN are used as background genes in ORAs)
-- __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA) or genetic algorithm (GA) for the search (default: GR). Also see [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm. 
+- __`search_method`:__ Algorithm to use when performing active subnetwork search. Options are greedy search (GR), simulated annealing (SA), or genetic algorithm (GA) for the search (default: GR). Also, see [Selecting the Active Subnetwork Search Algorithm](https://github.com/egeulgen/pathfindR/wiki/Active-subnetwork-oriented-Enrichment-Documentation#selecting-the-active-subnetwork-search-algorithm. 
 - __`score_quan_thr`:__	Active subnetwork score quantile threshold used in filtering active subnetworks (Default = 0.80)
 - __`sig_gene_thr`:__ Threshold for the minimum proportion of significant genes used in filtering active subnetworks (Default = 0.02)
 - __`silent_option`:__ Boolean value indicating whether to print the messages to the console (FALSE) or print to a file (TRUE) during active subnetwork search (default = TRUE). This argument was added because during parallel runs, the console messages get mixed up.
@@ -77,13 +77,13 @@ The output of `run_pathfindR()` is a data frame containing 8 (or 9) columns:
 - __`custom_genes`:__ A list containing the genes involved in each custom term. Each element is a vector of gene symbols located in the given custom term. Names should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
 - __`custom_descriptions`:__ A vector containing the descriptions for each custom term. Names of the vector should correspond to the IDs of the custom terms. This argument MUST be used when `gene_sets == "Custom"` (default = NULL)
 - __`adj_method`:__ Correction method to be used for adjusting p-values of enrichment results (Default: 'bonferroni', see ?p.adjust)
-- __`enrichment_threshold`:__ Adjusted-p value threshold used when filtering enrichment results
+- __`enrichment_threshold`:__ Adjusted p-value threshold used when filtering enrichment results
 
 ## Arguments for Multiple Iterations of Active Subnetwork Search + Enrichment Analyses
 
 - __`iterations`:__ Number of iterations for active subnetwork search and enrichment analyses (Default = 10. Gets set to 1 for Genetic Algorithm)
 - __`n_processes`:__ Optional argument for specifying the number of processes used by foreach. If not specified, the function determines this automatically (Default == NULL. Gets set to 1 for Genetic Algorithm)
-- __`list_active_snw_genes`:__ Boolean value indicating whether or not to report the non-DEG active subnetwork genes for the active subnetwork which was enriched for the given term with the lowest p value (default = FALSE)
+- __`list_active_snw_genes`:__ Boolean value indicating whether or not to report the non-DEG active subnetwork genes for the active subnetwork which was enriched for the given term with the lowest p-value (default = FALSE)
 
 ## Arguments for Visualization etc.
 
@@ -113,7 +113,7 @@ output_df <- run_pathfindR(input_df, output_dir = "~/Desktop/my_dir")
 
 # Changing the Gene Sets Used for Enrichment Analyses
 
-The active-subnetwork-oriented enrichment analyses can be performed on any gene sets (biological pathways, gene ontology terms, transcription factor target genes, miRNA target genes etc.). The available gene sets in pathfindR are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC" and "GO-MF" (all for Homo sapiens). For changing the default gene sets for enrichment analysis (hsa KEGG pathways), use the argument `gene_sets`:
+The active-subnetwork-oriented enrichment analyses can be performed on any gene sets (biological pathways, gene ontology terms, transcription factor target genes, miRNA target genes, etc.). The available gene sets in pathfindR are "KEGG", "Reactome", "BioCarta", "GO-All", "GO-BP", "GO-CC" and "GO-MF" (all for Homo sapiens). For changing the default gene sets for enrichment analysis (hsa KEGG pathways), use the argument `gene_sets`:
 
 ```r
 output_df <- run_pathfindR(input_df, gene_sets = "GO-MF")
@@ -168,15 +168,15 @@ output_df <- run_pathfindR(input_df, pin_name_path = "/path/to/myPIN.sif")
 
 # Selecting the Active Subnetwork Search Algorithm
 
-In pathfindR, we provided three algorithms that can be used by the user in order to search for active subnetworks. These are: greedy algorithm, simulated annealing and genetic algorithm. All three algorithms have been part of key studies in this domain and are widely used.
+In pathfindR, we provided three algorithms that can be used by the user in order to search for active subnetworks. These are the greedy algorithm, simulated annealing, and genetic algorithm. All three algorithms have been part of key studies in this domain and are widely used.
 
-The default search method in pathfindR is greedy algorithm with a search depth of 1 and maximum depth of 1. This method stands out with its simplicity and speed. This is also the local subnetwork approach used in the LEAN method proposed by Gwinner et al.<sup>1</sup>. As mentioned in this study, the number of subnetworks to be identified typically increases exponentially with increasing number of genes in the PIN, and the local subnetwork approach enables iterating over each local subnetwork and determining phenotype-related clusters. Greedy algorithm with search depth and maximum depth equal to 2 or more lets the search algorithm look further in the network for another significant gene to add to the cluster.
+The default search method in pathfindR is greedy algorithm with a search depth of 1 and a maximum depth of 1. This method stands out with its simplicity and speed. This is also the local subnetwork approach used in the LEAN method proposed by Gwinner et al.<sup>1</sup>. As mentioned in this study, the number of subnetworks to be identified typically increases exponentially with the increasing number of genes in the PIN, and the local subnetwork approach enables iterating over each local subnetwork and determining phenotype-related clusters. The greedy algorithm with search depth and maximum depth equal to 2 or more lets the search algorithm look further in the network for another significant gene to add to the cluster.
 
-While determining the depth of greedy algorithm, it should be kept in mind that KEGG, Biogrid, GeneMania and IntAct PINs have characteristic path lengths of 4.69, 3.26, 4.47 and 3.45 respectively. This means that with a depth of 3, the subnetwork to be checked for each seed gene will be too big, the search will take much longer time, and a loss in interpretability is anticipated.
+While determining the depth of the greedy algorithm, it should be kept in mind that KEGG, Biogrid, GeneMania, and IntAct PINs have characteristic path lengths of 4.69, 3.26, 4.47, and 3.45 respectively. This means that with a depth of 3, the subnetwork to be checked for each seed gene will be too big, the search will take a much longer time, and a loss in interpretability is anticipated.
 
-Simulated annealing and genetic algorithms are heuristic methods that do not make any assumptions on the active subnetwork model. They can let insignificant genes between two clusters of significant genes to create a single connected active subnetwork. Thus, these algorithms may result in a large highest scoring active subnetwork while the remaining subnetworks identified become small and therefore uninformative. This tendency towards large subnetworks was attributed to a statistical bias prevalent in many tools <sup>2</sup>.
+Simulated annealing and genetic algorithms are heuristic methods that do not make any assumptions on the active subnetwork model. They can let insignificant genes between two clusters of significant genes to create a single connected active subnetwork. Thus, these algorithms may result in a large highest-scoring active subnetwork while the remaining subnetworks identified become small and therefore uninformative. This tendency towards large subnetworks was attributed to a statistical bias prevalent in many tools <sup>2</sup>.
 
-In pathfindR, we use multiple subnetworks obtained via the chosen active subnetwork search algorithm. We then filter the subnetworks and perform enrichment on the genes of each of these subnetworks separately. The enrichment results are aggregated later on. In this approach, the default greedy algorithm is sufficient and fast. If the user decides to use the single highest scoring active subnetwork for the enrichment process, they are encouraged to consider greedy algorithm with greater depth, simulated annealing or genetic algorithm.
+In pathfindR, we use multiple subnetworks obtained via the chosen active subnetwork search algorithm. We then filter the subnetworks and perform enrichment on the genes of each of these subnetworks separately. The enrichment results are aggregated later on. In this approach, the default greedy algorithm is sufficient and fast. If the user decides to use the single highest scoring active subnetwork for the enrichment process, they are encouraged to consider the greedy algorithm with greater depth, simulated annealing, or the genetic algorithm.
 
 <sup>1</sup> Gwinner F, Boulday G, Vandiedonck C, et al. Network-based analysis of omics data: the LEAN method. Bioinformatics. 2017;33(5):701-709.
 
