@@ -6,7 +6,7 @@ For performing non-human active-subnetwork-oriented enrichment analysis, the use
 
 After obtaining and processing these data, the user can run `pathfindR` using custom parameters, as described below.
 
-> Important Note: Because the non-human organism-specific PIN will likely contain less interactions than the Homo sapiens PIN, pathfindR may result in less (or even no) enriched terms!
+> Important Note: Because the non-human organism-specific PIN will likely contain fewer interactions than the Homo sapiens PIN, pathfindR may result in less (or even no) enriched terms!
 
 ***
 
@@ -14,11 +14,11 @@ After obtaining and processing these data, the user can run `pathfindR` using cu
 
 ## Organism-specific PIN data
 
-We recommend obtaining the organism-specific protein-protein interaction network (PIN) from [STRING](https://stringdb-static.org/cgi/download.pl). You may choose the organism of your choice and find the PIN on the downloads page with the description "protein network data (scored links between proteins)". When processing, we recommend filtering the interactions using a link score threshold (e.g. 400).
+We recommend obtaining the organism-specific protein-protein interaction network (PIN) from [STRING](https://stringdb-static.org/cgi/download.pl). You may choose the organism of your choice and find the PIN on the downloads page with the description "protein network data (scored links between proteins)". When processing, we recommend filtering the interactions using a link score threshold (e.g., 400).
 
-Alternatively, you obtain the organism-specific PIN from [BioGRID](https://downloads.thebiogrid.org/BioGRID). Under "Current-Release", download `BIOGRID-ORGANISM-X.X.X.tab2.zip`. This contains PIN data for a large number of organisms. The data the user needs is named as `BIOGRID-ORGANISM-YOUR_ORGANISM-X.X.X.tab.txt` (e.g. BIOGRID-ORGANISM-Mus_musculus-3.5.169.tab.txt).
+Alternatively, you obtain the organism-specific PIN from [BioGRID](https://downloads.thebiogrid.org/BioGRID). Under "Current-Release", download `BIOGRID-ORGANISM-X.X.X.tab2.zip`. This contains PIN data for a large number of organisms. The data the user needs is named as `BIOGRID-ORGANISM-YOUR_ORGANISM-X.X.X.tab.txt` (e.g., BIOGRID-ORGANISM-Mus_musculus-3.5.169.tab.txt).
 
-Regardless of the resource, the raw PIN data should be processed to a SIF file, each interactor should be specified with their gene symbols. The first 6 interactions from an example SIF file is provided below:
+Regardless of the resource, the raw PIN data should be processed to a SIF file, and each interactor should be specified with their gene symbols. The first 6 interactions from an example SIF file is provided below:
 
 |         |   |        |
 |:--------|:--|:-------|
@@ -29,10 +29,10 @@ Regardless of the resource, the raw PIN data should be processed to a SIF file, 
 |Espn     |pp |St8sia2 |
 |Klhl31   |pp |Mss51   |
 
-Notice there are no headers and each line contains an interaction in the form `GeneA pp GeneB`, separated by tab.
+Notice there are no headers, and each line contains an interaction in the form `GeneA pp GeneB`, separated by tab.
 
 ## Organism-specific Gene Sets
-We recommend using KEGG gene sets. Example code that uses the R package `KEGGREST` to obtain the mouse-specific pathways and the genes involved in each pathway is provided below. If using another organism, all the user has to do is to replace "mmu" with the organism code in the appropriate arguments.
+We recommend using the KEGG gene sets. An example code that uses the R package `KEGGREST` to obtain the mouse-specific pathways and the genes involved in each pathway is provided below. If using another organism, all the user has to do is to replace "mmu" with the organism code in the appropriate arguments.
 
 ``` R
 library(KEGGREST)
@@ -71,7 +71,7 @@ saveRDS(mmu_kegg_descriptions, "mmu_kegg_descriptions.RDS")
 
 After obtaining the necessary PIN and gene sets data, the user can then perform `pathfindR` analysis by:
 * Setting the `convert2alias` arguments to `FALSE` (because the alias conversion only works on H.sapiens genes)
-* Providing the full path to the sif file to the `pin_name_path` argument
+* Providing the full path to the SIF file to the `pin_name_path` argument
 * Setting the `gene_sets` argument to "Custom"
 * Providing the custom gene sets list to the argument `custom_genes`
 * Providing the custom descriptions vector to the argument `custom_descriptions`
