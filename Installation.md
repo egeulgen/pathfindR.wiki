@@ -1,6 +1,6 @@
 # Installation via `pak`
 
-[pak](https://pak.r-lib.org/) installs R packages from CRAN, Bioconductor, GitHub, and local files and directories. It is fast, reliable and secure. Installation via `pak` is preferable given pathfindR's Bioconductor dependencies.
+[pak](https://pak.r-lib.org/) installs R packages from CRAN, Bioconductor, GitHub, and local files and directories. It is fast, reliable, and secure. Installation via `pak` is preferable given pathfindR's Bioconductor dependencies.
 
 ```r
 install.packages("pak") # if you have not installed "pak"
@@ -43,12 +43,12 @@ R CMD INSTALL pathfindR
 ## Docker images
 
 ```bash
-# pull image for latest release
+# pull the image for the latest release
 docker pull egeulgen/pathfindr:latest
 
-# pull image for specific version (e.g. 1.4.1)
+# pull the image for a specific version (e.g., 1.4.1)
 docker pull egeulgen/pathfindr:1.4.1
 
-# pull image for development version
+# pull the image for the development version
 docker pull egeulgen/pathfindr:dev
 ```
