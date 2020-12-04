@@ -1,6 +1,6 @@
 # Bubble Chart of Enrichment Results
 
-`enrichment_chart` generates a bubble chart. The x-axis corresponds to fold enrichment values while the y-axis indicates the enriched terms. Size of the bubble indicates the number of significant genes in the given enriched term. Color indicates the -log10(lowest-p) value. The closer the color is to red, the more significant the enrichment is.
+`enrichment_chart` generates a bubble chart. The x-axis corresponds to fold enrichment values, while the y-axis indicates the enriched terms. The size of the bubble indicates the number of significant genes in the given enriched term. Color indicates the -log10(lowest-p) value. The closer the color is to red, the more significant the enrichment is.
 
 ```r
 enrichment_chart(RA_output)
@@ -28,7 +28,7 @@ See `?enrichment_chart` for more details.
 
 # Term-Gene Heatmap
 
-`term_gene_heatmap()` is used to create a heatmap where rows are enriched terms and columns are involved input genes. This heatmap allows visual identification of the input genes involved in the enriched terms, as well as the common or distinct genes between different terms. 
+`term_gene_heatmap()` is used to create a heatmap where rows are enriched terms, and columns are the involved input genes. This heatmap allows visual identification of the input genes involved in the enriched terms and the common or distinct genes between different terms. 
 
 ```r
 term_gene_heatmap(RA_output)
@@ -62,7 +62,7 @@ See `?term_gene_heatmap` for more details.
 
 # Term-Gene Graph
 
-The function `term_gene_graph()` (adapted from the Gene-Concept network visualization by the R package `enrichplot`) can be utilized to visualize which input genes are involved in the enriched terms as a graph. The term-gene graph shows the links between genes and biological terms and allows for the investigation of multiple terms to which significant genes are related. The graph also enables determination of the overlap between the enriched terms by identifying shared and distinct significant term-related genes.
+The function `term_gene_graph()` (adapted from the Gene-Concept network visualization by the R package `enrichplot`) can be utilized to visualize which input genes are involved in the enriched terms as a graph. The term-gene graph shows the links between genes and biological terms and allows for the investigation of multiple terms to which significant genes are related. The graph also enables the determination of the overlap between the enriched terms by identifying shared and distinct significant term-related genes.
 
 By default, the function visualizes the term-gene graph for the top 10 enriched terms:
 
