@@ -1,4 +1,4 @@
-The function `score_terms()` can be used to calculate the aggregated term scores per sample. For instance, this may allow the user to individually examine the scores and infer whether a biological process (designated by the term) is activated or repressed in a given sample.
+The function `score_terms()` can be used to calculate the aggregated term scores per sample. For instance, this may allow the user to examine the scores individually and infer whether a biological process (designated by the term) is activated or repressed in a given sample.
 
 # Conceptual Background
 
@@ -18,7 +18,7 @@ where
 
 <img src="https://latex.codecogs.com/gif.latex?%5Cbar%7Be%7D_g" title="\bar{e}_g"> is the mean of all values for gene <img src="https://latex.codecogs.com/gif.latex?g" title="g"> in <img src="https://latex.codecogs.com/gif.latex?E" title="E"> and <img src="https://latex.codecogs.com/gif.latex?s_g" title="s_g"> is the standard deviation of all values for gene <img src="https://latex.codecogs.com/gif.latex?g" title="g"> in <img src="https://latex.codecogs.com/gif.latex?E" title="E">
 
-Note that this is simply standardization of the experiment values of each gene (subtracting the mean and dividing by the standard deviation to obtain a mean of 0 and the standard deviation of 1) so that we achieve comparable scores when we later agglomerate these values for each term.
+Note that this is simply standardization of each gene's experiment values (subtracting the mean and dividing by the standard deviation to obtain a mean of 0 and the standard deviation of 1) so that we achieve comparable scores when we later agglomerate these values for each term.
 
 Defining <img src="https://latex.codecogs.com/gif.latex?T" title="T"> to be a set of terms (where each 
 <img src="https://latex.codecogs.com/gif.latex?t%20%5Cin%20T" title="t\inT"> is a set of genes, i.e. <img src="https://latex.codecogs.com/gif.latex?t%20%3D%20%5C%7Bg_x%2C%20g_y%2C%20...%2C%20g_z%5C%7D" title="t = \{g_x, g_y, ..., g_z\}">), we finally define the agglomerated term scores matrix <img src="https://latex.codecogs.com/gif.latex?TS" title="TS"> (where rows correspond to genes and columns corresponds to samples s.t. the matrix has size <img src="https://latex.codecogs.com/gif.latex?%7CT%7C%20%5Ctimes%20n" title=" |T| \times n">) as:
