@@ -1,4 +1,4 @@
-The function `combine_pathfindR_results()` allows combination of two pathfindR active-subnetwork-oriented enrichment analysis results for investigating common and distinct terms between the groups. Below is an example for comparing two different results using rheumatoid arthritis-related data (`RA_output` and `RA_comparison_output`).
+The function `combine_pathfindR_results()` allows combining two pathfindR active-subnetwork-oriented enrichment analysis results for investigating common and distinct terms between the groups. Below is an example for comparing two different results using rheumatoid arthritis-related data (`RA_output` and `RA_comparison_output`).
 
 ```r
 combined_df <- combine_pathfindR_results(result_A = RA_output, 
@@ -7,7 +7,7 @@ combined_df <- combine_pathfindR_results(result_A = RA_output,
 
 By default, `combine_pathfindR_results()` plots the term-gene graph for the common terms in the combined results. For not plotting the graph, set `plot_common = FALSE`. 
 
-The function `combined_results_graph()` can be used to create this graph (using only selected terms etc.) later on. By default, the function creates the graph using all common terms:
+The function `combined_results_graph()` can create this graph (using only selected terms etc.) later on. By default, the function creates the graph using all common terms:
 
 ```r
 combined_results_graph(combined_df)
